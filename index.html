@@ -226,6 +226,8 @@ body{background:var(--bg)}
 .home-chat-action{min-width:130px;min-height:48px;border-radius:40px;background:#fff!important;color:#087d70!important;border:1px solid #cce9e3!important;box-shadow:0 5px 16px #174a400c!important}
 .home-chat-action:hover{background:#e8f8f4!important}
 @media(max-width:620px){.home-primary-actions{gap:9px;margin-top:15px}.home-primary-actions .listen-action{min-width:135px!important}.home-chat-action{min-width:105px;min-height:40px;padding:7px 15px;font-size:15px}}
+
+@media(max-width:620px){.nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}.nav button{font-size:10px!important}.nav .ico{font-size:19px!important}}
 </style>
 </head>
 <body>
@@ -258,7 +260,8 @@ body{background:var(--bg)}
   <button data-page="home" aria-current="page"><span class="ico">⌂</span>Home</button>
   <button data-page="hearing"><span class="ico">◷</span>History</button>
   <button data-page="vision"><span class="ico">▣</span>Saved</button>
-  <button data-page="assistant"><span class="ico">ⓘ</span>Help</button>
+  <button data-page="ai-assistant"><span class="ico">✦</span>AI Assist</button>
+  <button data-page="help"><span class="ico">ⓘ</span>Help</button>
  </nav>
  <div class="sidefoot"><strong>Designed for everyone.</strong><br>Tools to help you read, listen and understand information.</div>
 </aside>
@@ -283,7 +286,7 @@ body{background:var(--bg)}
    <button class="home-tool" id="homeKeyboard" type="button"><span class="tool-icon keyboard-icon">⌨</span><strong>Keyboard</strong><span>Type a message</span></button>
    <button class="home-tool" id="homeReadAloud" type="button"><span class="tool-icon audio-icon">🔊</span><strong>Read aloud</strong><span>Listen to text</span></button>
   </div>
-  <div class="home-assist-strip"><span class="assist-spark">✦</span><div><strong>Need a little help?</strong><p>Ask the SenseAssist AI assistant anything.</p></div><button class="btn" data-go="assistant">Ask AI →</button></div>
+  <div class="home-assist-strip"><span class="assist-spark">✦</span><div><strong>Need a little help?</strong><p>Ask the SenseAssist AI assistant anything.</p></div><button class="btn" data-go="ai-assistant">Ask AI →</button></div>
  </section>
 
  <section class="panel" id="page-vision">
@@ -310,19 +313,38 @@ body{background:var(--bg)}
   <div class="card"><label class="field" for="readerText">Text to read<textarea id="readerText" placeholder="Type or paste the text you want to hear…"></textarea></label><div class="row"><button class="btn primary" id="speakText">▶ Speak</button><button class="btn" id="pauseText">Pause</button><button class="btn" id="stopText">Stop</button><button class="btn" id="clearText">Clear</button></div><div class="workspace"><label class="field">Voice<select id="voiceSelect"></select></label><label class="field">Speaking speed <span id="rateValue" class="muted">1.0×</span><input id="speechRate" type="range" min=".5" max="1.8" value="1" step=".1"></label></div><div id="speechStatus" class="status" role="status">Ready.</div></div>
  </section>
 
- <section class="panel" id="page-assistant">
+ <section class="panel" id="page-ai-assistant">
   <div class="sectionhead"><div><h2>Accessibility AI guide</h2><p>A focused assistant for accessible communication and everyday tasks.</p></div></div>
   <div class="card"><div class="status" style="margin-bottom:12px">Try asking: “Explain this message in simple words” or “Help me make these instructions easier to read.”</div><div id="chatLog" class="chatlog" aria-live="polite"><div class="bubble ai">Hello! I can help explain information in simple language, suggest accessible formats, or help you communicate a request. What would you like help with?</div></div><div class="chatcompose"><label class="sr" for="chatInput">Your message</label><input id="chatInput" type="text" placeholder="Ask an accessibility-related question…"><button class="btn primary" id="sendChat">Send</button><button class="btn" id="voiceChat">🎙 Speak</button></div><div class="row"><button class="btn" id="clearChat">Clear conversation</button></div><p class="muted small">AI can make mistakes. Do not share passwords, private medical details, or other sensitive information. This assistant is not an emergency or medical service.</p></div>
+ </section>
+
+ <section class="panel" id="page-help">
+  <div class="sectionhead"><div><h2>Help & Complaints</h2><p>Report a problem or share feedback about SenseAssist.</p></div></div>
+  <div class="card">
+   <h2>Submit a complaint</h2>
+   <p class="muted small">Tell us what happened so the SenseAssist team can understand the issue.</p>
+   <label class="field">Issue type
+    <select id="complaintType"><option value="Technical problem">Technical problem</option><option value="Accessibility issue">Accessibility issue</option><option value="Account or profile">Account or profile</option><option value="AI response">AI response</option><option value="Other feedback">Other feedback</option></select>
+   </label>
+   <label class="field">Your complaint or feedback
+    <textarea id="complaintDetails" rows="6" maxlength="3000" placeholder="Describe the problem and what you expected to happen…"></textarea>
+   </label>
+   <div class="row"><button class="btn primary" id="copyComplaint" type="button">Copy complaint</button><button class="btn" id="clearComplaint" type="button">Clear</button></div>
+   <div class="status" id="complaintStatus" role="status">Fill in the details, then copy your complaint to share with the team.</div>
+   <p class="muted small">This page currently prepares and copies your complaint; it does not send or store it. Please avoid including passwords or sensitive personal information.</p>
+  </div>
  </section>
  <footer class="footnote">SenseAssist • Built with accessibility in mind. Browser features and AI availability depend on the device, browser and configured AI service.</footer>
 </main>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const labels={home:"Welcome to SenseAssist",vision:"Vision AI",hearing:"Speech & Audio",assistant:"Accessibility AI guide"};
+const labels={home:"Welcome to SenseAssist",vision:"Vision AI",hearing:"Speech & Audio","ai-assistant":"AI Assistance",help:"Help & Complaints"};
 function go(page){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>{if(b.dataset.page===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("pageTitle").textContent=labels[page];if(page!=="vision")closeCamera();if(page==="hearing")loadVoices()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("copyComplaint").addEventListener("click",async()=>{const details=$("complaintDetails").value.trim();if(!details){$("complaintStatus").textContent="Please describe the issue first.";return;}const report="SenseAssist complaint\\nIssue: "+$("complaintType").value+"\\nDetails: "+details;try{await navigator.clipboard.writeText(report);$("complaintStatus").textContent="Complaint copied. You can now paste and share it with the SenseAssist team.";}catch(e){$("complaintStatus").textContent="Could not access clipboard. Please select and copy your complaint manually.";}}); 
+$("clearComplaint").addEventListener("click",()=>{$("complaintDetails").value="";$("complaintStatus").textContent="Complaint cleared.";});
 let large=false,theme="light";function applyTextSize(){document.documentElement.dataset.large=large?"true":"false";$("textSize").textContent=large?"A− Text":"A+ Text"}function applyTheme(){document.documentElement.dataset.theme=theme;const dark=theme==="dark";$("theme").textContent=dark?"☀ Light mode":"☾ Dark mode";$("theme").setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");$("theme").setAttribute("aria-pressed",dark?"true":"false")}$("textSize").onclick=()=>{large=!large;applyTextSize();document.getElementById("savedTextSize").value=large?"large":"normal";document.getElementById("savedTextSize").dispatchEvent(new Event("change"))};
 $("theme").onclick=()=>{theme=theme==="light"?"dark":"light";applyTheme();$("savedTheme").value=theme;$("savedTheme").dispatchEvent(new Event("change"))};
 const currentLang=()=>$("language").value;let voices=[];
@@ -814,10 +836,10 @@ applyLanguage();
  }
  listen?.addEventListener("click",beginVoiceQuestion);
  mic?.addEventListener("click",beginVoiceQuestion);
- document.getElementById("homeChatButton")?.addEventListener("click",()=>{document.querySelector('[data-go="assistant"]')?.click();setTimeout(()=>document.getElementById("chatInput")?.focus(),150);});
+ document.getElementById("homeChatButton")?.addEventListener("click",()=>{document.querySelector('[data-go="ai-assistant"]')?.click();setTimeout(()=>document.getElementById("chatInput")?.focus(),150);});
  document.getElementById("homeCamera")?.addEventListener("click",()=>document.getElementById("openCamera")?.click());
  document.getElementById("homeUpload")?.addEventListener("click",()=>document.getElementById("choosePhoto")?.click());
- document.getElementById("homeKeyboard")?.addEventListener("click",()=>{document.querySelector('[data-go="assistant"]')?.click();setTimeout(()=>document.getElementById("chatInput")?.focus(),150);});
+ document.getElementById("homeKeyboard")?.addEventListener("click",()=>{document.querySelector('[data-go="ai-assistant"]')?.click();setTimeout(()=>document.getElementById("chatInput")?.focus(),150);});
  document.getElementById("homeReadAloud")?.addEventListener("click",()=>{document.querySelector('[data-go="hearing"]')?.click();setTimeout(()=>document.getElementById("readerText")?.focus(),150);});
 })();
 </script>
