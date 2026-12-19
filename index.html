@@ -220,6 +220,12 @@ body{background:var(--bg)}
   aside{left:14px!important;right:14px!important;bottom:14px!important}
 }
 
+
+.home-primary-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.home-primary-actions .listen-action{margin-top:0}
+.home-chat-action{min-width:130px;min-height:48px;border-radius:40px;background:#fff!important;color:#087d70!important;border:1px solid #cce9e3!important;box-shadow:0 5px 16px #174a400c!important}
+.home-chat-action:hover{background:#e8f8f4!important}
+@media(max-width:620px){.home-primary-actions{gap:9px;margin-top:15px}.home-primary-actions .listen-action{min-width:135px!important}.home-chat-action{min-width:105px;min-height:40px;padding:7px 15px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -266,7 +272,7 @@ body{background:var(--bg)}
     <button class="mic-orbit" id="homeMicButton" type="button" aria-label="Start live captions"><span class="mic-icon">🎙</span></button>
     <h2 id="homeWelcome">Go ahead, I'm listening</h2>
     <p id="homeListeningHint">Tap the microphone and speak naturally.</p>
-    <button class="btn primary listen-action" id="homeListenButton" type="button">Start listening</button>
+    <div class="home-primary-actions"><button class="btn primary listen-action" id="homeListenButton" type="button">Start listening</button><button class="btn home-chat-action" id="homeChatButton" type="button"><span aria-hidden="true">💬</span> Chat</button></div>
     <div id="homeVoiceReply" class="card hidden" aria-live="polite" style="width:min(100%,520px);margin:18px auto 0;text-align:left"><strong>SenseAssist</strong><p id="homeVoiceReplyText" style="margin:8px 0 0"></p></div>
   </div>
   <article class="feature profile-card"><img id="profileAvatar" class="profile-avatar" alt="Profile picture" src=""><div class="profile-details"><strong id="profileName">Your profile</strong><span id="profileEmail">Your signed-in email</span></div><div class="profile-actions"><input id="avatarInput" class="hidden" type="file" accept="image/*"><button class="btn" id="uploadAvatar" type="button">Change picture</button><button class="btn" id="removeAvatar" type="button">Remove</button><button class="btn" id="editProfile" type="button">Edit name</button></div></article><article class="feature settings-card"><h3>Accessibility preferences</h3><p class="muted small">Choose your preferred language, text size and display theme. These settings are saved on this browser for this account.</p><div class="settings-grid"><label>Language<select id="savedLanguage"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select></label><label>Text size<select id="savedTextSize"><option value="normal">Standard</option><option value="large">Large</option></select></label><label>Display theme<select id="savedTheme"><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></label></div><div id="preferencesStatus" class="status" role="status" style="margin-top:12px">Preferences are ready.</div></article>
@@ -602,6 +608,7 @@ const translations={
 "A focused assistant for accessible communication and everyday tasks.":["সহজ যোগাযোগ ও দৈনন্দিন কাজের জন্য নির্দিষ্ট সহকারী।","सुलभ बातचीत और रोज़मर्रा के कामों के लिए केंद्रित सहायक।"],
 "Your message":["আপনার বার্তা","आपका संदेश"],
 "Ask an accessibility-related question…":["অ্যাক্সেসিবিলিটি সম্পর্কিত প্রশ্ন করুন…","सुगम्यता से जुड़ा सवाल पूछें…"],
+"Chat":["চ্যাট","चैट"],
 "Send":["পাঠান","भेजें"],
 "Clear conversation":["কথোপকথন মুছুন","बातचीत साफ़ करें"],
 "AI can make mistakes. Do not share passwords, private medical details, or other sensitive information. This assistant is not an emergency or medical service.":["AI ভুল করতে পারে। পাসওয়ার্ড, ব্যক্তিগত চিকিৎসা-সংক্রান্ত তথ্য বা সংবেদনশীল তথ্য শেয়ার করবেন না। এটি জরুরি বা চিকিৎসা পরিষেবা নয়।","AI से गलती हो सकती है। पासवर्ड, निजी चिकित्सा जानकारी या अन्य संवेदनशील जानकारी साझा न करें। यह आपातकालीन या चिकित्सा सेवा नहीं है।"],
@@ -807,6 +814,7 @@ applyLanguage();
  }
  listen?.addEventListener("click",beginVoiceQuestion);
  mic?.addEventListener("click",beginVoiceQuestion);
+ document.getElementById("homeChatButton")?.addEventListener("click",()=>{document.querySelector('[data-go="assistant"]')?.click();setTimeout(()=>document.getElementById("chatInput")?.focus(),150);});
  document.getElementById("homeCamera")?.addEventListener("click",()=>document.getElementById("openCamera")?.click());
  document.getElementById("homeUpload")?.addEventListener("click",()=>document.getElementById("choosePhoto")?.click());
  document.getElementById("homeKeyboard")?.addEventListener("click",()=>{document.querySelector('[data-go="assistant"]')?.click();setTimeout(()=>document.getElementById("chatInput")?.focus(),150);});
