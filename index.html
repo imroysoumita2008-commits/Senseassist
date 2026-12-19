@@ -109,6 +109,53 @@ aside{box-shadow:8px 0 30px #17233808}
   .tools #logoutButton { grid-column:span 2; }
 }
 
+
+/* Soft mint, mobile-first home experience inspired by the supplied reference */
+:root{--bg:#f0faf8;--surface:#fff;--surface2:#e3f5f1;--ink:#17272b;--muted:#718184;--line:#dcece8;--brand:#119f8e;--brand2:#087d70;--accent:#16aa98;--shadow:0 12px 34px #194d4210}
+body{background:var(--bg)}
+.sense-home-hero{min-height:470px;padding:30px 18px 34px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#f2fbf9,#eef9f7);border-radius:28px;overflow:hidden}
+.listening-pill{display:flex;align-items:center;gap:9px;background:#fff;padding:9px 17px;border-radius:30px;font-weight:750;color:#23383a;box-shadow:0 6px 22px #174a4010}
+.live-dot{width:10px;height:10px;background:#15aa98;border-radius:50%;box-shadow:0 0 0 5px #15aa981c}
+.mic-orbit{width:clamp(190px,27vw,270px);height:clamp(190px,27vw,270px);border-radius:50%;border:2px solid #a9dcd4;background:#dff3ef;display:grid;place-items:center;margin:42px 0 32px;box-shadow:inset 0 0 0 22px #d2eee8,0 0 0 1px #d2eee8;transition:transform .2s ease}
+.mic-orbit:hover{transform:scale(1.025)}
+.mic-icon{width:68%;height:68%;border-radius:50%;display:grid;place-items:center;background:#12a493;color:white;font-size:clamp(3.3rem,7vw,4.6rem);box-shadow:0 12px 28px #0c8f801c}
+.sense-home-hero h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.035em;margin:0 0 3px}
+.sense-home-hero p{margin:0;color:var(--muted);font-size:1.12rem}
+.listen-action{margin-top:26px;min-width:190px;border:0;border-radius:40px;background:#dff5f1!important;color:#087d70!important;box-shadow:none!important}
+.listen-action:hover{background:#c9eee7!important}
+.home-tools-heading{margin-top:30px}
+.home-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.home-tool{min-height:190px;padding:22px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;background:#fff;border:1px solid #edf4f2;border-radius:26px;color:var(--ink);box-shadow:0 10px 28px #1c4a4010;transition:transform .18s ease,box-shadow .18s ease}
+.home-tool:hover{transform:translateY(-3px);box-shadow:0 15px 32px #1c4a4017}
+.tool-icon{width:64px;height:64px;border-radius:21px;display:grid;place-items:center;font-size:1.8rem;margin-bottom:14px}
+.camera-icon{background:#ffebe6;color:#b95745}.upload-icon{background:#e5f0ff;color:#3470bc;font-size:2.5rem}.keyboard-icon{background:#fff4ce;color:#a0781b}.audio-icon{background:#def6ed;color:#16866e}
+.home-tool strong{font-size:1.2rem}.home-tool>span:last-child{font-size:.98rem;color:var(--muted)}
+.home-assist-strip{margin-top:18px;padding:17px;background:#fff;border:1px solid var(--line);border-radius:20px;display:flex;align-items:center;gap:12px}
+.assist-spark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#e3f5f1;color:#119f8e;font-size:1.35rem}
+.home-assist-strip div{flex:1;min-width:0}.home-assist-strip p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.home-assist-strip .btn{white-space:nowrap}
+@media(max-width:620px){
+ body{background:#f0faf8}
+ .main{padding:10px 15px 25px}
+ .top{background:transparent;border:0;box-shadow:none;padding:8px 4px;margin-bottom:8px}
+ .top .eyebrow{display:none}.top h1{font-size:1.35rem}
+ .tools{gap:7px}.tools #accountButton{width:42px;height:42px}
+ .sense-home-hero{min-height:540px;margin:0 -2px;padding:20px 10px 28px;border-radius:25px}
+ .mic-orbit{width:clamp(190px,55vw,250px);height:clamp(190px,55vw,250px);margin:42px 0 34px}
+ .home-tools-heading{margin:25px 0 12px}
+ .home-tools-heading p{display:none}
+ .home-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .home-tool{min-height:168px;padding:17px;border-radius:23px}
+ .tool-icon{width:58px;height:58px;margin-bottom:10px}
+ .home-tool strong{font-size:1.05rem}
+ .home-tool>span:last-child{font-size:.85rem}
+ .home-assist-strip{margin-bottom:12px}
+ .nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .nav button{min-height:62px;font-size:.72rem;border-radius:18px}
+ .nav button[aria-current=page]{background:#dff5f1;color:#087d70}
+ .nav .ico{font-size:1.35rem}
+}
+
 </style>
 </head>
 <body>
@@ -137,11 +184,11 @@ aside{box-shadow:8px 0 30px #17233808}
 <aside aria-label="Main navigation">
  <div class="brand"><div class="brandmark" aria-hidden="true">S</div><div><strong>SenseAssist</strong><small>Accessibility, made simpler</small></div></div>
  <div class="navlabel">WORKSPACE</div>
- <nav class="nav">
-  <button data-page="home" aria-current="page"><span class="ico">⌂</span>Overview</button>
-  <button data-page="vision"><span class="ico">◉</span>Vision AI</button>
-  <button data-page="hearing"><span class="ico">♫</span>Speech & Audio</button>
-  <button data-page="assistant"><span class="ico">✦</span>Accessibility AI</button>
+ <nav class="nav" aria-label="Main sections">
+  <button data-page="home" aria-current="page"><span class="ico">⌂</span>Home</button>
+  <button data-page="vision"><span class="ico">▧</span>Vision</button>
+  <button data-page="hearing"><span class="ico">♫</span>Speech</button>
+  <button data-page="assistant"><span class="ico">✦</span>AI Help</button>
  </nav>
  <div class="sidefoot"><strong>Designed for everyone.</strong><br>Tools to help you read, listen and understand information.</div>
 </aside>
@@ -150,15 +197,22 @@ aside{box-shadow:8px 0 30px #17233808}
  <div class="tools"><label class="sr" for="language">Language</label><select id="language" aria-label="Language"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select><button id="textSize" aria-label="Toggle larger text">A+ Text</button><button id="theme" aria-label="Change colour theme">◐ Theme</button><button id="accountButton" class="account-trigger" type="button" aria-label="Account settings" title="Account settings">👤</button><span id="accountEmail" class="muted small" aria-live="polite"></span><button id="logoutButton" class="btn" type="button">Sign out</button></div></header>
 
  <section class="panel active" id="page-home">
-  <div class="welcome"><div><div class="eyebrow" style="color:#d7e3ff">A little more independence, every day</div><h2 id="homeWelcome">Technology that listens, reads and helps you understand.</h2><p>Explore tools built to make everyday information easier to access — whether you prefer listening, reading captions or understanding a picture.</p><button class="btn" data-go="vision">Explore Vision AI →</button></div><div class="orb" aria-hidden="true">✧</div></div>
-  <article class="feature profile-card"><img id="profileAvatar" class="profile-avatar" alt="Profile picture" src=""><div class="profile-details"><strong id="profileName">Your profile</strong><span id="profileEmail">Your signed-in email</span></div><div class="profile-actions"><input id="avatarInput" class="hidden" type="file" accept="image/*"><button class="btn" id="uploadAvatar" type="button">Change picture</button><button class="btn" id="removeAvatar" type="button">Remove</button><button class="btn" id="editProfile" type="button">Edit name</button></div></article><article class="feature settings-card"><h3>Accessibility preferences</h3><p class="muted small">Choose your preferred language, text size and display theme. These settings are saved on this browser for this account.</p><div class="settings-grid"><label>Language<select id="savedLanguage"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select></label><label>Text size<select id="savedTextSize"><option value="normal">Standard</option><option value="large">Large</option></select></label><label>Display theme<select id="savedTheme"><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></label></div><div id="preferencesStatus" class="status" role="status" style="margin-top:12px">Preferences are ready.</div></article>
-  <div class="sectionhead"><div><h2>Your accessibility tools</h2><p>Choose what you need right now.</p></div></div>
-  <div class="cards">
-   <article class="feature"><div class="symbol">📷</div><h3>Vision AI</h3><p>Get a plain-language description of a photo or read visible text aloud.</p><button class="btn" data-go="vision">Open Vision AI</button></article>
-   <article class="feature"><div class="symbol">🎙️</div><h3>Speech & Audio</h3><p>Turn speech into captions or listen to written text with text-to-speech.</p><button class="btn" data-go="hearing">Open speech tools</button></article>
+  <div class="sense-home-hero">
+    <div class="listening-pill"><span class="live-dot"></span><span id="homeListeningStatus">Ready when you are</span></div>
+    <button class="mic-orbit" id="homeMicButton" type="button" aria-label="Start live captions"><span class="mic-icon">🎙</span></button>
+    <h2 id="homeWelcome">Go ahead, I'm listening</h2>
+    <p id="homeListeningHint">Tap the microphone and speak naturally.</p>
+    <button class="btn primary listen-action" id="homeListenButton" type="button">Start listening</button>
   </div>
-  <div class="sectionhead"><div><h2>Accessibility AI guide</h2><p>Ask for help with accessible ways to do everyday tasks.</p></div></div>
-  <article class="feature"><div class="symbol">✦</div><h3>A helpful, focused assistant</h3><p>Ask for simple explanations, communication support, or ideas for making information more accessible.</p><button class="btn" data-go="assistant">Chat with the AI guide</button></article>
+  <article class="feature profile-card"><img id="profileAvatar" class="profile-avatar" alt="Profile picture" src=""><div class="profile-details"><strong id="profileName">Your profile</strong><span id="profileEmail">Your signed-in email</span></div><div class="profile-actions"><input id="avatarInput" class="hidden" type="file" accept="image/*"><button class="btn" id="uploadAvatar" type="button">Change picture</button><button class="btn" id="removeAvatar" type="button">Remove</button><button class="btn" id="editProfile" type="button">Edit name</button></div></article><article class="feature settings-card"><h3>Accessibility preferences</h3><p class="muted small">Choose your preferred language, text size and display theme. These settings are saved on this browser for this account.</p><div class="settings-grid"><label>Language<select id="savedLanguage"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select></label><label>Text size<select id="savedTextSize"><option value="normal">Standard</option><option value="large">Large</option></select></label><label>Display theme<select id="savedTheme"><option value="light">Light</option><option value="dark">Dark</option><option value="contrast">High contrast</option></select></label></div><div id="preferencesStatus" class="status" role="status" style="margin-top:12px">Preferences are ready.</div></article>
+  <div class="sectionhead home-tools-heading"><div><h2>Tools</h2><p>Choose how you'd like to get help.</p></div></div>
+  <div class="cards home-tool-grid">
+   <button class="home-tool" id="homeCamera" type="button"><span class="tool-icon camera-icon">📷</span><strong>Camera</strong><span>Take a picture</span></button>
+   <button class="home-tool" id="homeUpload" type="button"><span class="tool-icon upload-icon">↥</span><strong>Upload</strong><span>Image or document</span></button>
+   <button class="home-tool" id="homeKeyboard" type="button"><span class="tool-icon keyboard-icon">⌨</span><strong>Keyboard</strong><span>Type a message</span></button>
+   <button class="home-tool" id="homeReadAloud" type="button"><span class="tool-icon audio-icon">🔊</span><strong>Read aloud</strong><span>Listen to text</span></button>
+  </div>
+  <div class="home-assist-strip"><span class="assist-spark">✦</span><div><strong>Need a little help?</strong><p>Ask the SenseAssist AI assistant anything.</p></div><button class="btn" data-go="assistant">Ask AI →</button></div>
  </section>
 
  <section class="panel" id="page-vision">
@@ -584,5 +638,27 @@ applyLanguage();
 })();
 </script>
 
+
+<script>
+(function(){
+ const start=document.getElementById("startCaptions");
+ const listen=document.getElementById("homeListenButton");
+ const mic=document.getElementById("homeMicButton");
+ const status=document.getElementById("captionStatus");
+ const label=document.getElementById("homeListeningStatus");
+ const title=document.getElementById("homeWelcome");
+ const hint=document.getElementById("homeListeningHint");
+ function beginListening(){if(start)start.click();setTimeout(()=>{const active=status&&/listening|microphone is on/i.test(status.textContent);if(active){label.textContent="Listening";title.textContent="Go ahead, I'm listening";hint.textContent="Just speak naturally.";listen.textContent="Pause listening";}else{label.textContent="Microphone permission needed";listen.textContent="Try listening again";}},250);}
+ function sync(){const t=status?.textContent||"";const active=/listening|microphone is on/i.test(t);if(active){label.textContent="Listening";listen.textContent="Pause listening";title.textContent="Go ahead, I'm listening";hint.textContent="Just speak naturally.";}else{label.textContent="Ready when you are";listen.textContent="Start listening";title.textContent="Go ahead, I'm listening";hint.textContent="Tap the microphone and speak naturally.";}}
+ listen?.addEventListener("click",()=>{if(listen.textContent.toLowerCase().includes("pause")){document.getElementById("startCaptions")?.click();setTimeout(sync,250);}else beginListening();});
+ mic?.addEventListener("click",()=>{if(listen.textContent.toLowerCase().includes("pause")){document.getElementById("startCaptions")?.click();setTimeout(sync,250);}else beginListening();});
+ document.getElementById("homeCamera")?.addEventListener("click",()=>document.getElementById("openCamera")?.click());
+ document.getElementById("homeUpload")?.addEventListener("click",()=>document.getElementById("choosePhoto")?.click());
+ document.getElementById("homeKeyboard")?.addEventListener("click",()=>{document.querySelector('[data-go="assistant"]')?.click();setTimeout(()=>document.getElementById("chatInput")?.focus(),150);});
+ document.getElementById("homeReadAloud")?.addEventListener("click",()=>{document.querySelector('[data-go="hearing"]')?.click();setTimeout(()=>document.getElementById("readerText")?.focus(),150);});
+ if(status&&"MutationObserver" in window)new MutationObserver(sync).observe(status,{childList:true,subtree:true,characterData:true});
+ sync();
+})();
+</script>
 </body>
 </html>
