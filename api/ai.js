@@ -97,14 +97,17 @@ module.exports = async function handler(req, res) {
 
     const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      console.error("Gemini API request failed with status:", upstream.status);
+      const providerMessage = typeof result.error?.message === "string"
+        ? result.error.message.replace(/AIza[0-9A-Za-z_-]{20,}/g, "[hidden]").slice(0, 240)
+        : "No additional details were provided.";
+      console.error("Gemini API request failed:", upstream.status, providerMessage);
       if (upstream.status === 429) {
         return send(res, 429, { error: "The AI service is busy or its usage limit has been reached. Please try again later." });
       }
-      if (upstream.status === 400 || upstream.status === 403 || upstream.status === 401) {
-        return send(res, 502, { error: "Gemini could not accept the request. Please check the API key and API access settings in Vercel." });
+      if (upstream.status === 400 || upstream.status === 403 || upstream.status === 401 || upstream.status === 404) {
+        return send(res, 502, { error: "Gemini API error (" + upstream.status + "): " + providerMessage });
       }
-      return send(res, 502, { error: "The AI service could not complete that request. Please try again later." });
+      return send(res, 502, { error: "Gemini API error (" + upstream.status + "). Please try again later." });
     }
 
     const answer = (result.candidates?.[0]?.content?.parts || [])
