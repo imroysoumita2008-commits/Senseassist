@@ -359,7 +359,8 @@ $("visionSpeak").onclick=()=>speak($("visionResult").textContent);$("visionCopy"
 // Focused accessibility assistant chat
 const chatHistory=[];
 function addBubble(text,who){const b=document.createElement("div");b.className="bubble "+who;b.textContent=text;$("chatLog").appendChild(b);$("chatLog").scrollTop=$("chatLog").scrollHeight}
-async function sendChat(){const text=$("chatInput").value.trim();if(!text)return;$("chatInput").value="";addBubble(text,"user");chatHistory.push({role:"user",content:text});$("sendChat").disabled=true;try{const context=chatHistory.slice(-10).map(m=>(m.role==="user"?"User: ":"Assistant: ")+m.content).join("\n");const prompt="You are SenseAssist, an accessibility-focused assistant. Help with accessible communication, making information easier to understand, assistive technology basics, and practical inclusive design. Be respectful, clear, concise and supportive. Reply in the user's language when possible. Do not diagnose medical conditions, provide emergency response, or claim to replace a qualified professional. Do not request sensitive personal information. If the question is unrelated to accessibility, politely say this assistant is focused on accessibility support.\n\nConversation:\n"+context+"\nAssistant:";const result=await callAI(prompt,false);const answer=result&&result.text?result.text:String(result||"I couldn't create a response.");addBubble(answer,"ai");chatHistory.push({role:"assistant",content:answer})}catch(e){const msg=e.message==="AI_NOT_CONFIGURED"?"The AI service is not connected yet. Please check the server configuration.":(e.message||"Sorry, I couldn't get a response. Please try again.");addBubble(msg,"ai")}finally{$("sendChat").disabled=false;$("chatInput").focus()}}
+let speakNextAIReply=false;
+async function sendChat(){const text=$("chatInput").value.trim();if(!text)return;$("chatInput").value="";addBubble(text,"user");chatHistory.push({role:"user",content:text});$("sendChat").disabled=true;try{const context=chatHistory.slice(-10).map(m=>(m.role==="user"?"User: ":"Assistant: ")+m.content).join("\n");const prompt="You are SenseAssist, an accessibility-focused assistant. Help with accessible communication, making information easier to understand, assistive technology basics, and practical inclusive design. Be respectful, clear, concise and supportive. Reply in the user's language when possible. Do not diagnose medical conditions, provide emergency response, or claim to replace a qualified professional. Do not request sensitive personal information. If the question is unrelated to accessibility, politely say this assistant is focused on accessibility support.\n\nConversation:\n"+context+"\nAssistant:";const result=await callAI(prompt,false);const answer=result&&result.text?result.text:String(result||"I couldn't create a response.");addBubble(answer,"ai");chatHistory.push({role:"assistant",content:answer});if(speakNextAIReply)speak(answer)}catch(e){const msg=e.message==="AI_NOT_CONFIGURED"?"The AI service is not connected yet. Please check the server configuration.":(e.message||"Sorry, I couldn't get a response. Please try again.");addBubble(msg,"ai")}finally{speakNextAIReply=false;$("sendChat").disabled=false;$("chatInput").focus()}}
 $("sendChat").onclick=sendChat;$("chatInput").onkeydown=e=>{if(e.key==="Enter")sendChat()};
 $("clearChat").onclick=()=>{chatHistory.length=0;$("chatLog").innerHTML="";addBubble("Conversation cleared. What accessibility-related task can I help with?","ai")};
 $("voiceChat").onclick=()=>{if(listening){stopRecognition();return}const target={status:$("captionStatus"),final:t=>{$("chatInput").value=( $("chatInput").value+" "+t).trim()},onStop:()=>{if($("chatInput").value.trim())sendChat()}};if(startRecognition(target))$("chatInput").placeholder="Listening…"};
@@ -761,23 +762,49 @@ applyLanguage();
 
 <script>
 (function(){
- const start=document.getElementById("startCaptions");
  const listen=document.getElementById("homeListenButton");
  const mic=document.getElementById("homeMicButton");
- const status=document.getElementById("captionStatus");
  const label=document.getElementById("homeListeningStatus");
  const title=document.getElementById("homeWelcome");
  const hint=document.getElementById("homeListeningHint");
- function beginListening(){if(start)start.click();setTimeout(()=>{const active=status&&/listening|microphone is on/i.test(status.textContent);if(active){label.textContent="Listening";title.textContent="Go ahead, I'm listening";hint.textContent="Just speak naturally.";listen.textContent="Pause listening";}else{label.textContent="Microphone permission needed";listen.textContent="Try listening again";}},250);}
- function sync(){const t=status?.textContent||"";const active=/listening|microphone is on/i.test(t);if(active){label.textContent="Listening";listen.textContent="Pause listening";title.textContent="Go ahead, I'm listening";hint.textContent="Just speak naturally.";}else{label.textContent="Ready when you are";listen.textContent="Start listening";title.textContent="Go ahead, I'm listening";hint.textContent="Tap the microphone and speak naturally.";}}
- listen?.addEventListener("click",()=>{if(listen.textContent.toLowerCase().includes("pause")){document.getElementById("startCaptions")?.click();setTimeout(sync,250);}else beginListening();});
- mic?.addEventListener("click",()=>{if(listen.textContent.toLowerCase().includes("pause")){document.getElementById("startCaptions")?.click();setTimeout(sync,250);}else beginListening();});
+ let voiceQuestionActive=false,voiceTranscript="";
+ function beginVoiceQuestion(){
+  if(!window.SpeechRecognition&&!window.webkitSpeechRecognition){label.textContent="Voice input unavailable";hint.textContent="Try Chrome or Edge, or use Keyboard to type your question.";return}
+  if(listening){stopRecognition();return}
+  voiceQuestionActive=true;voiceTranscript="";
+  label.textContent="Listening";title.textContent="I'm listening to your question";hint.textContent="Speak your question, then pause.";
+  listen.textContent="Stop and ask AI";
+  const target={
+   status:document.getElementById("captionStatus"),
+   interim:t=>{hint.textContent=t||"Speak your question, then pause.";},
+   final:t=>{if(t.trim())voiceTranscript=(voiceTranscript+" "+t).trim();stopRecognition();},
+   onStop:()=>{
+    if(!voiceQuestionActive)return;
+    voiceQuestionActive=false;
+    document.getElementById("chatInput").value=voiceTranscript;
+    if(voiceTranscript){
+     label.textContent="Thinking…";title.textContent="Let me think about that";hint.textContent="SenseAssist is preparing a reply.";
+     document.querySelector('[data-go="assistant"]')?.click();
+     speakNextAIReply=true;
+     document.getElementById("sendChat")?.click();
+    }else{
+     label.textContent="Ready when you are";title.textContent="I didn't catch that";hint.textContent="Tap the microphone and try speaking again.";
+     listen.textContent="Start listening";
+    }
+   }
+  };
+  if(!startRecognition(target)){
+   voiceQuestionActive=false;label.textContent="Microphone permission needed";
+   title.textContent="I couldn't start the microphone";hint.textContent="Allow microphone access in your browser, then try again.";
+   listen.textContent="Start listening";
+  }
+ }
+ listen?.addEventListener("click",beginVoiceQuestion);
+ mic?.addEventListener("click",beginVoiceQuestion);
  document.getElementById("homeCamera")?.addEventListener("click",()=>document.getElementById("openCamera")?.click());
  document.getElementById("homeUpload")?.addEventListener("click",()=>document.getElementById("choosePhoto")?.click());
  document.getElementById("homeKeyboard")?.addEventListener("click",()=>{document.querySelector('[data-go="assistant"]')?.click();setTimeout(()=>document.getElementById("chatInput")?.focus(),150);});
  document.getElementById("homeReadAloud")?.addEventListener("click",()=>{document.querySelector('[data-go="hearing"]')?.click();setTimeout(()=>document.getElementById("readerText")?.focus(),150);});
- if(status&&"MutationObserver" in window)new MutationObserver(sync).observe(status,{childList:true,subtree:true,characterData:true});
- sync();
 })();
 </script>
 </body>
