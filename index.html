@@ -1,212 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SenseAssist</title>
-<meta name="claude:search" content="SenseAssist is an accessibility tool for blind, low-vision, deaf and hard-of-hearing people. It reads typed text aloud, shows live speech captions in large type, and describes photos or camera pictures in plain language, reads text in photos, and answers questions about them. Large buttons, text size control, dark and high-contrast themes, Hindi, Bengali and English.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>SenseAssist — Accessibility, made simpler</title>
 <style>
-:root{--bg:#f6f8fb;--card:#fff;--ink:#101828;--mute:#475467;--line:#cfd6e0;--a:#1d4ed8;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--ink:#eef2f9;--mute:#aab6c8;--line:#2c3a52;--a:#7aa2ff;--on:#08111f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--ink:#eef2f9;--mute:#aab6c8;--line:#2c3a52;--a:#7aa2ff;--on:#08111f;color-scheme:dark}
-:root[data-theme="contrast"]{--bg:#000;--card:#000;--ink:#ffee00;--mute:#fff;--line:#fff;--a:#ffee00;--on:#000;color-scheme:dark}
-*{box-sizing:border-box}html{font-size:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:16px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:8px;top:-60px;background:var(--a);color:var(--on);padding:10px 14px;border-radius:8px;z-index:9}.skip:focus{top:8px}
-h1{margin:0;font-size:1.6rem}h2{margin:0 0 8px;font-size:1.3rem}
-button,select,textarea,input{font:inherit;color:inherit}
-button,select{min-height:56px;border-radius:14px;padding:10px 18px;border:2px solid var(--line);background:var(--card);cursor:pointer}
-button.p{background:var(--a);color:var(--on);border-color:var(--a);font-weight:700}
-button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--a);outline-offset:3px}
-:root[data-theme="contrast"] button:focus-visible{outline-color:#fff}
-button:disabled{opacity:.55;cursor:default}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
-.tabs button{font-size:1.1rem;text-align:left}.tabs button[aria-selected="true"]{background:var(--a);color:var(--on);border-color:var(--a);font-weight:700}
-.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
-textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);font-size:1.15rem}
-input[type=text]{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
-label{display:grid;gap:4px;font-weight:600}input[type=range]{width:100%;accent-color:var(--a);min-height:36px}
-.out{white-space:pre-wrap;font-size:1.25rem;line-height:1.7;padding:14px;border:2px dashed var(--line);border-radius:14px;min-height:90px;margin-top:12px}
-.cap{font-size:clamp(1.8rem,6vw,3rem);line-height:1.35;min-height:260px;padding:16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);max-height:60vh;overflow:auto}
-.cap i{font-style:normal;color:var(--mute)}
-img.pv,video{width:100%;max-height:380px;object-fit:contain;border-radius:14px;background:#000;display:block}
-.note{color:var(--mute);font-size:.95rem}
-.chk{display:flex;align-items:center;gap:10px;font-weight:500}.chk input{width:26px;height:26px}
-[hidden]{display:none!important}
+:root{--bg:#f4f7fb;--surface:#fff;--surface2:#eef3f9;--ink:#172338;--muted:#5b6b82;--line:#dce4ee;--brand:#2856d7;--brand2:#173ca6;--accent:#13a78a;--shadow:0 12px 35px #263b5b12;--radius:22px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#0c1422;--surface:#141f30;--surface2:#1b2a3e;--ink:#eff5ff;--muted:#b2bfd1;--line:#2c3d55;--brand:#8daaff;--brand2:#b5c6ff;--accent:#65d7bc;--shadow:0 12px 35px #0004;color-scheme:dark}
+:root[data-theme=contrast]{--bg:#000;--surface:#000;--surface2:#111;--ink:#ffef00;--muted:#fff;--line:#fff;--brand:#ffef00;--brand2:#ffef00;--accent:#fff;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.skip{position:absolute;top:-80px;left:12px;background:var(--brand);color:#fff;padding:12px;border-radius:10px;z-index:20}.skip:focus{top:12px}
+.shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}aside{background:var(--surface);border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.brandmark{width:43px;height:43px;border-radius:14px;background:var(--brand);color:white;display:grid;place-items:center;font-size:23px;font-weight:800}.brand strong{display:block;font-size:1.12rem;letter-spacing:-.03em}.brand small{color:var(--muted)}.navlabel{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--muted);padding:0 12px;margin-bottom:6px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:12px 13px;border-radius:13px;font-weight:650;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button[aria-current=page]{background:var(--surface2);color:var(--brand)}.nav .ico{font-size:1.2rem;width:25px;text-align:center}.sidefoot{margin-top:auto;background:var(--surface2);padding:15px;border-radius:16px;color:var(--muted);font-size:.86rem}.main{min-width:0;padding:28px clamp(18px,4vw,54px) 50px;max-width:1450px;width:100%;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--brand);font-weight:850}.top h1{font-size:clamp(1.7rem,3vw,2.45rem);line-height:1.15;margin:5px 0 0;letter-spacing:-.045em}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools select,.tools button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px}.panel{display:none}.panel.active{display:block}.welcome{background:linear-gradient(125deg,#183b91,#3569e9);color:white;border-radius:26px;padding:clamp(22px,4vw,38px);display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:center;box-shadow:var(--shadow)}.welcome h2{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.15;margin:8px 0}.welcome p{color:#e3ebff;max-width:560px;margin:0 0 18px}.welcome .orb{justify-self:center;width:150px;height:150px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;font-size:70px;background:#ffffff18;box-shadow:0 0 0 20px #ffffff0c,0 0 0 40px #ffffff08}.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:11px 16px;min-height:48px;font-weight:700}.btn.primary{background:var(--brand);color:white;border-color:var(--brand)}.welcome .btn{background:white;color:#173b91;border-color:white}.btn:disabled{opacity:.55;cursor:not-allowed}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 0 14px}.sectionhead h2{font-size:1.25rem;margin:0;letter-spacing:-.02em}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:.92rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:var(--shadow);min-width:0}.feature .symbol{width:44px;height:44px;border-radius:14px;background:var(--surface2);display:grid;place-items:center;font-size:1.35rem;margin-bottom:13px}.feature h3{margin:0 0 5px;font-size:1.05rem}.feature p{color:var(--muted);font-size:.9rem;margin:0 0 14px}.feature button{width:100%}.workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:17px;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(17px,2.5vw,25px);box-shadow:var(--shadow);min-width:0}.card h2{font-size:1.3rem;margin:0 0 6px}.muted{color:var(--muted)}.small{font-size:.9rem}.row{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}.field{display:grid;gap:7px;margin:13px 0;font-weight:700}.field input,.field textarea,.field select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-height:48px}.field textarea{min-height:115px;resize:vertical}.result{background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:16px;min-height:110px;white-space:pre-wrap;overflow-wrap:anywhere}.photo{width:100%;max-height:360px;object-fit:contain;border-radius:15px;background:#101827;margin-top:12px}.chatlog{height:360px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:13px;display:flex;flex-direction:column;gap:12px}.bubble{max-width:92%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.ai{background:var(--surface2);align-self:flex-start}.bubble.user{background:var(--brand);color:#fff;align-self:flex-end}.chatcompose{display:flex;gap:8px;margin-top:12px}.chatcompose input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:13px;padding:12px}.caption{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:650;line-height:1.35;min-height:230px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;overflow-wrap:anywhere}.status{padding:9px 12px;border-radius:10px;background:var(--surface2);color:var(--muted);font-size:.9rem}.check{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:.93rem}.check input{width:20px;height:20px;accent-color:var(--brand)}.hidden{display:none!important}.footnote{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:.84rem}.mobilemenu{display:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;display:block}.brand{display:none}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow-x:auto;gap:5px}.nav button{white-space:nowrap;padding:10px}.main{padding-top:20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.top{align-items:flex-start;flex-direction:column}.welcome{grid-template-columns:1fr}.welcome .orb{display:none}.cards,.workspace{grid-template-columns:1fr}.nav button{font-size:.86rem}.nav .ico{display:none}.chatcompose{flex-wrap:wrap}.chatcompose input{flex-basis:100%}}
+:root[data-large=true]{font-size:118%}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="wrap">
-  <header class="bar">
-    <h1>SenseAssist</h1>
-    <div class="row" style="margin:0">
-      <label class="sr" for="lang">Language</label><select id="lang"></select>
-      <button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Bigger text">A+</button>
-      <button id="th" aria-label="Change colours">Colours: Auto</button>
-    </div>
-  </header>
-  <div class="tabs" role="tablist" aria-label="Tools">
-    <button role="tab" id="t-see" aria-selected="true" aria-controls="p-see">📷 Camera and photos</button>
-    <button role="tab" id="t-read" aria-selected="false" aria-controls="p-read">🔊 Read text aloud</button>
-    <button role="tab" id="t-hear" aria-selected="false" aria-controls="p-hear">👂 Live captions</button>
+<div class="shell">
+<aside aria-label="Main navigation">
+ <div class="brand"><div class="brandmark" aria-hidden="true">S</div><div><strong>SenseAssist</strong><small>Accessibility, made simpler</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav">
+  <button data-page="home" aria-current="page"><span class="ico">⌂</span>Overview</button>
+  <button data-page="vision"><span class="ico">◉</span>Vision AI</button>
+  <button data-page="hearing"><span class="ico">♫</span>Live captions</button>
+  <button data-page="reader"><span class="ico">◖</span>Read aloud</button>
+  <button data-page="assistant"><span class="ico">✦</span>Accessibility AI</button>
+ </nav>
+ <div class="sidefoot"><strong>Designed for everyone.</strong><br>Use the accessibility controls to adjust text and contrast to your comfort.</div>
+</aside>
+<main class="main" id="main">
+ <header class="top"><div><div class="eyebrow">Your accessible workspace</div><h1 id="pageTitle">Welcome to SenseAssist</h1></div>
+ <div class="tools"><label class="sr" for="language">Language</label><select id="language" aria-label="Language"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select><button id="textSize" aria-label="Toggle larger text">A+ Text</button><button id="theme" aria-label="Change colour theme">◐ Theme</button></div></header>
+
+ <section class="panel active" id="page-home">
+  <div class="welcome"><div><div class="eyebrow" style="color:#d7e3ff">A little more independence, every day</div><h2>Technology that listens, reads and helps you understand.</h2><p>Explore tools built to make everyday information easier to access — whether you prefer listening, reading captions or understanding a picture.</p><button class="btn" data-go="vision">Explore Vision AI →</button></div><div class="orb" aria-hidden="true">✧</div></div>
+  <div class="sectionhead"><div><h2>Your accessibility tools</h2><p>Choose what you need right now.</p></div></div>
+  <div class="cards">
+   <article class="feature"><div class="symbol">📷</div><h3>Vision AI</h3><p>Get a plain-language description of a photo or read visible text aloud.</p><button class="btn" data-go="vision">Open Vision AI</button></article>
+   <article class="feature"><div class="symbol">🎙️</div><h3>Live captions</h3><p>Turn nearby speech into large, easy-to-read captions.</p><button class="btn" data-go="hearing">Start captions</button></article>
+   <article class="feature"><div class="symbol">🔊</div><h3>Read aloud</h3><p>Listen to typed or pasted text using your device's voice.</p><button class="btn" data-go="reader">Open reader</button></article>
   </div>
-  <main id="main">
-    <section id="p-see" role="tabpanel" aria-labelledby="t-see" class="card">
-      <h2>Understand a picture</h2>
-      <p class="note">Take a photo or choose one. SenseAssist will describe it in plain words and can read any text on it.</p>
-      <div class="row">
-        <button class="p" id="camOn">Open camera</button>
-        <button id="pick">Take or choose a photo</button>
-        <input type="file" id="file" accept="image/*" capture="environment" class="sr" tabindex="-1" aria-hidden="true">
-      </div>
-      <div id="camBox" hidden>
-        <video id="vid" playsinline muted aria-label="Camera view"></video>
-        <div class="row"><button class="p" id="snap">Capture photo</button><button id="camOff">Close camera</button></div>
-      </div>
-      <img class="pv" id="pv" alt="Your photo" hidden>
-      <div class="row">
-        <button class="p" id="d1">Describe the picture</button>
-        <button id="d2">Read the text in it</button>
-      </div>
-      <label for="qn">Ask a question about the picture</label>
-      <div class="row" style="margin-top:4px"><input type="text" id="qn" style="flex:1;min-width:200px" placeholder="For example: what colour is the shirt?"><button id="ask">Ask</button><button id="qmic" aria-label="Speak your question">🎤 Speak</button></div>
-      <label class="chk"><input type="checkbox" id="auto" checked> Describe automatically after each photo</label>
-      <label class="chk"><input type="checkbox" id="speakRes" checked> Read answers aloud</label>
-      <h2 id="oh" tabindex="-1" style="margin-top:16px">Result</h2>
-      <div class="out" id="out" aria-live="polite" aria-busy="false">Nothing yet.</div>
-      <div class="row"><button id="rd">🔊 Read again</button><button id="stopS">Stop speaking</button><button id="cp">Copy</button></div>
-      <p class="note">AI can make mistakes. Do not rely on it alone for medicine, money, traffic or other safety decisions. Ask someone you trust to check.</p>
-    </section>
+  <div class="sectionhead"><div><h2>Accessibility AI guide</h2><p>Ask for help with accessible ways to do everyday tasks.</p></div></div>
+  <article class="feature"><div class="symbol">✦</div><h3>A helpful, focused assistant</h3><p>Ask for simple explanations, communication support, or ideas for making information more accessible.</p><button class="btn" data-go="assistant">Chat with the AI guide</button></article>
+ </section>
 
-    <section id="p-read" role="tabpanel" aria-labelledby="t-read" class="card" hidden>
-      <h2>Read text aloud</h2>
-      <label for="txt">Type or paste text</label>
-      <textarea id="txt" placeholder="Paste a caption, message or article here"></textarea>
-      <div class="row"><button class="p" id="sp">▶ Speak</button><button id="pa">⏸ Pause</button><button id="st">⏹ Stop</button><button id="clr">Clear</button></div>
-      <div class="row">
-        <label style="flex:1;min-width:220px">Voice<select id="voice"></select></label>
-        <label style="flex:1;min-width:220px">Speed: <span id="rv">1</span><input type="range" id="rate" min="0.5" max="1.8" step="0.1" value="1"></label>
-      </div>
-      <p class="note" id="nots" hidden>This browser cannot speak text aloud.</p>
-    </section>
+ <section class="panel" id="page-vision">
+  <div class="sectionhead"><div><h2>Vision AI</h2><p>Understand a picture with a plain-language description.</p></div></div>
+  <div class="workspace">
+   <div class="card"><h2>Your picture</h2><p class="muted small">Choose a photo or take one with your camera. The image is prepared locally before analysis.</p>
+    <div class="row"><button class="btn primary" id="choosePhoto">Choose / take photo</button><button class="btn" id="openCamera">Use camera</button><input class="hidden" type="file" id="photoInput" accept="image/*" capture="environment"></div>
+    <div id="cameraBox" class="hidden"><video id="camera" autoplay playsinline muted class="photo"></video><div class="row"><button class="btn primary" id="capture">Capture photo</button><button class="btn" id="closeCamera">Close camera</button></div></div>
+    <img id="preview" class="photo hidden" alt="Selected photo preview">
+    <div class="row"><button class="btn primary" id="describe">Describe picture</button><button class="btn" id="readImageText">Read text in picture</button></div>
+    <label class="field">Ask a question about this picture<input id="imageQuestion" type="text" placeholder="Example: What objects are on the table?"></label>
+    <button class="btn" id="askImage">Ask about photo</button>
+    <label class="check"><input type="checkbox" id="speakAnswers" checked> Read the result aloud</label>
+   </div>
+   <div class="card"><h2>AI description</h2><p class="muted small">Results appear here. Check important details with a trusted person.</p><div id="visionResult" class="result" aria-live="polite">Your picture description will appear here.</div><div class="row"><button class="btn" id="visionSpeak">🔊 Read result</button><button class="btn" id="visionCopy">Copy text</button></div><div class="status" id="visionStatus" role="status">Waiting for a photo.</div></div>
+  </div>
+ </section>
 
-    <section id="p-hear" role="tabpanel" aria-labelledby="t-hear" class="card" hidden>
-      <h2>Live captions</h2>
-      <p class="note">Press Start and let people speak near your device. Their words appear here in large letters.</p>
-      <div class="row"><button class="p" id="cs">🎤 Start live captions</button><button id="cc">Clear</button><button id="cp2">Copy</button><button id="cr">🔊 Read aloud</button></div>
-      <p id="cst" class="note" role="status">Not listening.</p>
-      <div class="cap" id="cap" tabindex="0" aria-label="Captions"></div>
-    </section>
-  </main>
-  <div id="live" class="sr" aria-live="polite"></div>
+ <section class="panel" id="page-hearing">
+  <div class="sectionhead"><div><h2>Live captions</h2><p>Follow conversations with speech-to-text captions.</p></div></div>
+  <div class="card"><div class="row"><button class="btn primary" id="startCaptions">🎙 Start captions</button><button class="btn" id="clearCaptions">Clear</button><button class="btn" id="copyCaptions">Copy transcript</button><button class="btn" id="speakCaptions">🔊 Read captions</button></div><div id="captionStatus" class="status" role="status">Microphone is off.</div><div id="captionText" class="caption" tabindex="0" aria-label="Live captions appear here">Your captions will appear here…</div><p class="muted small">Your browser may ask for microphone permission. Speech recognition availability and language support vary by browser and device.</p></div>
+ </section>
+
+ <section class="panel" id="page-reader">
+  <div class="sectionhead"><div><h2>Read text aloud</h2><p>Listen to text using your device's built-in speech voice.</p></div></div>
+  <div class="card"><label class="field" for="readerText">Text to read<textarea id="readerText" placeholder="Type or paste the text you want to hear…"></textarea></label><div class="row"><button class="btn primary" id="speakText">▶ Speak</button><button class="btn" id="pauseText">Pause</button><button class="btn" id="stopText">Stop</button><button class="btn" id="clearText">Clear</button></div><div class="workspace"><label class="field">Voice<select id="voiceSelect"></select></label><label class="field">Speaking speed <span id="rateValue" class="muted">1.0×</span><input id="speechRate" type="range" min=".5" max="1.8" value="1" step=".1"></label></div><div id="speechStatus" class="status" role="status">Ready.</div></div>
+ </section>
+
+ <section class="panel" id="page-assistant">
+  <div class="sectionhead"><div><h2>Accessibility AI guide</h2><p>A focused assistant for accessible communication and everyday tasks.</p></div></div>
+  <div class="card"><div class="status" style="margin-bottom:12px">Try asking: “Explain this message in simple words” or “Help me make these instructions easier to read.”</div><div id="chatLog" class="chatlog" aria-live="polite"><div class="bubble ai">Hello! I can help explain information in simple language, suggest accessible formats, or help you communicate a request. What would you like help with?</div></div><div class="chatcompose"><label class="sr" for="chatInput">Your message</label><input id="chatInput" type="text" placeholder="Ask an accessibility-related question…"><button class="btn primary" id="sendChat">Send</button><button class="btn" id="voiceChat">🎙 Speak</button></div><div class="row"><button class="btn" id="clearChat">Clear conversation</button></div><p class="muted small">AI can make mistakes. Do not share passwords, private medical details, or other sensitive information. This assistant is not an emergency or medical service.</p></div>
+ </section>
+ <footer class="footnote">SenseAssist • Built with accessibility in mind. Browser features and AI availability depend on the device, browser and configured AI service.</footer>
+</main>
 </div>
 <script>
-const $=i=>document.getElementById(i);
-const LANGS=[["en-IN","English (India)","English"],["hi-IN","Hindi","Hindi"],["bn-IN","Bengali","Bengali"],["en-US","English (US)","English"]];
-LANGS.forEach(l=>$("lang").add(new Option(l[1],l[0])));
-const lang=()=>$("lang").value,langName=()=>LANGS.find(l=>l[0]===lang())[2];
-const say_=m=>{$("live").textContent="";setTimeout(()=>{$("live").textContent=m},60)};
-let prefs={theme:"auto",size:100};try{prefs={...prefs,...JSON.parse(localStorage.getItem("sense")||"{}")}}catch(e){}
-const THEMES=["auto","light","dark","contrast"],TN={auto:"Auto",light:"Light",dark:"Dark",contrast:"High contrast"};
-function applyPrefs(){const r=document.documentElement;prefs.theme==="auto"?r.removeAttribute("data-theme"):r.dataset.theme=prefs.theme;r.style.fontSize=prefs.size+"%";$("th").textContent="Colours: "+TN[prefs.theme];try{localStorage.setItem("sense",JSON.stringify(prefs))}catch(e){}}
-$("th").onclick=()=>{prefs.theme=THEMES[(THEMES.indexOf(prefs.theme)+1)%4];applyPrefs();say_("Colours: "+TN[prefs.theme])};
-$("fp").onclick=()=>{prefs.size=Math.min(160,prefs.size+15);applyPrefs();say_("Text bigger")};
-$("fm").onclick=()=>{prefs.size=Math.max(85,prefs.size-15);applyPrefs();say_("Text smaller")};
-applyPrefs();
+const $=id=>document.getElementById(id);
+const labels={home:"Welcome to SenseAssist",vision:"Vision AI",hearing:"Live captions",reader:"Read text aloud",assistant:"Accessibility AI guide"};
+function go(page){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>{if(b.dataset.page===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("pageTitle").textContent=labels[page];if(page!=="vision")closeCamera();if(page==="reader")loadVoices()}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+let large=false,theme="light";$("textSize").onclick=()=>{large=!large;document.documentElement.dataset.large=large?"true":"false";$("textSize").textContent=large?"A− Text":"A+ Text"};
+$("theme").onclick=()=>{theme=theme==="light"?"dark":theme==="dark"?"contrast":"light";document.documentElement.dataset.theme=theme;$("theme").textContent=theme==="light"?"◐ Theme":theme==="dark"?"☾ Dark":"◐ High contrast"};
+const currentLang=()=>$("language").value;let voices=[];
+function loadVoices(){if(!("speechSynthesis"in window))return;voices=speechSynthesis.getVoices();const code=currentLang().slice(0,2);const filtered=voices.filter(v=>v.lang.toLowerCase().startsWith(code));$("voiceSelect").innerHTML="";(filtered.length?filtered:voices).forEach(v=>$("voiceSelect").add(new Option(v.name+" ("+v.lang+")",v.name)))}
+if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+$("language").onchange=()=>{loadVoices();if(rec)rec.lang=currentLang()};
+function speak(text){if(!("speechSynthesis"in window)){alert("Text-to-speech is not supported in this browser.");return false}if(!text.trim())return false;speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(text);utter.lang=currentLang();utter.rate=+$("speechRate").value;const voice=voices.find(v=>v.name===$("voiceSelect").value);if(voice)utter.voice=voice;speechSynthesis.speak(utter);return true}
+$("speechRate").oninput=()=>$("rateValue").textContent=(+$("speechRate").value).toFixed(1)+"×";
+$("speakText").onclick=()=>{if(!speak($("readerText").value))$("speechStatus").textContent="Enter some text first."};
+$("pauseText").onclick=()=>{if(!("speechSynthesis"in window))return;if(speechSynthesis.paused){speechSynthesis.resume();$("pauseText").textContent="Pause"}else{speechSynthesis.pause();$("pauseText").textContent="Resume"}};
+$("stopText").onclick=()=>{if("speechSynthesis"in window)speechSynthesis.cancel();$("pauseText").textContent="Pause"};
+$("clearText").onclick=()=>{$("readerText").value="";$("readerText").focus()};
 
-// tabs
-const TABS=["see","read","hear"];
-function tab(k){TABS.forEach(x=>{$("t-"+x).setAttribute("aria-selected",x===k);$("p-"+x).hidden=x!==k});if(k!=="see")closeCam()}
-TABS.forEach(k=>$("t-"+k).onclick=()=>tab(k));
+// Speech recognition for captions and voice questions
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false,activeTarget=null;
+function startRecognition(target){if(!SpeechRecognition){target.status.textContent="Speech recognition is not supported in this browser. Try a recent version of Chrome or Edge, or type your message.";return false}if(listening)stopRecognition();rec=new SpeechRecognition();rec.lang=currentLang();rec.continuous=true;rec.interimResults=true;rec.onresult=e=>{let interim="";for(let i=e.resultIndex;i<e.results.length;i++){const text=e.results[i][0].transcript;if(e.results[i].isFinal)target.final(text);else interim+=text}if(target.interim)target.interim(interim)};rec.onerror=e=>{target.status.textContent="Speech recognition: "+e.error;listening=false;target.onStop&&target.onStop()};rec.onend=()=>{listening=false;target.onStop&&target.onStop()};try{rec.start();listening=true;activeTarget=target;return true}catch(e){target.status.textContent="Could not start microphone. Check browser permission.";return false}}
+function stopRecognition(){if(rec&&listening){try{rec.stop()}catch(e){}}listening=false}
+let captionFinal="",captionInterim="";
+$("startCaptions").onclick=()=>{if(listening){stopRecognition();return}const target={status:$("captionStatus"),final:t=>{captionFinal+=(captionFinal?" ":"")+t;drawCaptions()},interim:t=>{captionInterim=t;drawCaptions()},onStop:()=>{$("startCaptions").textContent="🎙 Start captions";$("captionStatus").textContent="Microphone is off."}};if(startRecognition(target)){$("startCaptions").textContent="■ Stop captions";$("captionStatus").textContent="Listening…"}};
+function drawCaptions(){$("captionText").textContent=(captionFinal+" "+captionInterim).trim()||"Your captions will appear here…"}
+$("clearCaptions").onclick=()=>{captionFinal="";captionInterim="";drawCaptions()};
+$("copyCaptions").onclick=()=>copyText(captionFinal);
+$("speakCaptions").onclick=()=>{if(!speak(captionFinal))$("captionStatus").textContent="There are no captions to read yet."};
+async function copyText(t){if(!t.trim())return;try{await navigator.clipboard.writeText(t)}catch(e){$("captionStatus").textContent="Copy is unavailable. Select the text and copy it manually."}}
 
-// speaking
-const canSpeak="speechSynthesis" in window;let voices=[];
-function fillVoices(){if(!canSpeak)return;voices=speechSynthesis.getVoices();const pre=lang().slice(0,2),l=voices.filter(v=>v.lang.toLowerCase().startsWith(pre));$("voice").innerHTML="";(l.length?l:voices).forEach(v=>$("voice").add(new Option(v.name+" ("+v.lang+")",v.name)))}
-if(canSpeak){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}else $("nots").hidden=false;
-$("lang").onchange=fillVoices;
-$("rate").oninput=()=>$("rv").textContent=$("rate").value;
-function speak(text){
- if(!canSpeak||!text.trim())return false;speechSynthesis.cancel();
- (text.match(/[^.!?।\n]+[.!?।]*/g)||[text]).forEach(p=>{if(!p.trim())return;const u=new SpeechSynthesisUtterance(p.trim());u.lang=lang();u.rate=+$("rate").value;const v=voices.find(x=>x.name===$("voice").value);if(v)u.voice=v;speechSynthesis.speak(u)});return true}
-$("sp").onclick=()=>{if(!speak($("txt").value))say_("Type or paste some text first")};
-$("pa").onclick=()=>{if(!canSpeak)return;if(speechSynthesis.paused){speechSynthesis.resume();$("pa").textContent="⏸ Pause"}else{speechSynthesis.pause();$("pa").textContent="▶ Resume"}};
-$("st").onclick=$("stopS").onclick=()=>{if(canSpeak)speechSynthesis.cancel();$("pa").textContent="⏸ Pause"};
-$("clr").onclick=()=>{$("txt").value="";$("txt").focus()};
+// Camera/photo and image AI
+let cameraStream=null,imageBlob=null,imageUrl="";
+$("choosePhoto").onclick=()=>$("photoInput").click();
+$("photoInput").onchange=e=>{const f=e.target.files&&e.target.files[0];if(f)prepareImage(f);e.target.value=""};
+$("openCamera").onclick=async()=>{try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("camera").srcObject=cameraStream;$("cameraBox").classList.remove("hidden")}catch(e){$("visionStatus").textContent="Camera could not open. Use Choose / take photo instead."}};
+function closeCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$("cameraBox").classList.add("hidden")}
+$("closeCamera").onclick=closeCamera;
+$("capture").onclick=()=>{const v=$("camera"),c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(b=>{if(b)prepareImage(b)},"image/jpeg",.88);closeCamera()};
+async function prepareImage(file){try{const bitmap=await createImageBitmap(file);const scale=Math.min(1,1440/Math.max(bitmap.width,bitmap.height));const c=document.createElement("canvas");c.width=Math.round(bitmap.width*scale);c.height=Math.round(bitmap.height*scale);c.getContext("2d").drawImage(bitmap,0,0,c.width,c.height);imageBlob=await new Promise(resolve=>c.toBlob(resolve,"image/jpeg",.86));if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(imageBlob);$("preview").src=imageUrl;$("preview").classList.remove("hidden");$("visionStatus").textContent="Photo ready. Choose an action."}catch(e){$("visionStatus").textContent="Could not open that image. Try another photo."}}
+async function callAI(prompt,withImage=false){if(!window.claude||typeof window.claude.use!=="function")throw new Error("AI_NOT_CONFIGURED");const model=await window.claude.use("sample");if(!model)throw new Error("AI_NOT_CONFIGURED");if(withImage){if(!imageBlob)throw new Error("NO_IMAGE");return model(prompt,{images:[imageBlob],cache:false})}return model(prompt)}
+async function visionTask(type){if(!imageBlob){$("visionStatus").textContent="Choose or take a photo first.";return}const question=$("imageQuestion").value.trim();if(type==="question"&&!question){$("visionStatus").textContent="Write a question about the photo first.";return}const prompts={describe:"Describe this image for a blind or low-vision person in "+currentLang()+". Start with the main subject, then explain important objects, people, colours and spatial positions. Use clear, concise plain language. Be honest about uncertainty.",text:"Read all visible text in this image in reading order, preserving wording and numbers as accurately as possible. Respond in "+currentLang()+". If the image contains a label, bill or important number, say that it should be double-checked.",question:"Answer this question about the image in "+currentLang()+" using plain language: "+question};$("visionStatus").textContent="AI is analysing the picture…";$("visionResult").textContent="Working…";["describe","readImageText","askImage"].forEach(id=>$(id).disabled=true);try{const result=await callAI(prompts[type],true);const answer=result&&result.text?result.text:String(result||"No description was returned.");$("visionResult").textContent=answer;$("visionStatus").textContent="Analysis complete.";if($("speakAnswers").checked)speak(answer)}catch(e){$("visionResult").textContent=e.message==="AI_NOT_CONFIGURED"?"The AI service is not connected in this browser yet. The page needs a secure AI backend or a supported host integration before image analysis can work.":e.message==="NO_IMAGE"?"Choose a photo first.":"Sorry, the image could not be analysed. Please try again.";$("visionStatus").textContent="AI analysis unavailable."}finally{["describe","readImageText","askImage"].forEach(id=>$(id).disabled=false)}}
+$("describe").onclick=()=>visionTask("describe");$("readImageText").onclick=()=>visionTask("text");$("askImage").onclick=()=>visionTask("question");
+$("visionSpeak").onclick=()=>speak($("visionResult").textContent);$("visionCopy").onclick=()=>copyText($("visionResult").textContent);
 
-// listening (speech to text)
-let D=null,sink=null,rec=null,listening=false;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(window.claude&&claude.use)claude.use("dictation").then(d=>{if(!d)return;D=d;d.onPartial(e=>sink&&sink(e.text,false));d.onFinal(e=>sink&&sink(e.text,true));d.onState(e=>{listening=e.state!=="idle";if(!listening&&sink&&sink.end)sink.end(e.reason)})}).catch(()=>{});
-function listen(cb,end){ // must be called straight from a click
- sink=cb;sink.end=end;
- if(D){const lg=lang().startsWith("en")?undefined:lang();D.start(lg?{language:lg}:undefined).catch(e=>{listening=false;end&&end(e.code)});listening=true;return true}
- if(SR){rec=new SR();rec.lang=lang();rec.continuous=true;rec.interimResults=true;
-  rec.onresult=e=>{let part="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)cb(" "+r[0].transcript.trim(),true);else part+=r[0].transcript}cb(part,false)};
-  rec.onend=()=>{listening=false;end&&end("stopped")};rec.onerror=e=>{end&&end(e.error)};rec.start();listening=true;return true}
- return false}
-function unlisten(){if(D&&listening)D.stop().catch(()=>{});if(rec){try{rec.stop()}catch(e){}}listening=false}
-const WHY={not_granted:"Microphone permission was declined.",unavailable:"Captions are not available for this language here.",rate_limited:"Too many requests. Try again in a moment.","not-allowed":"Microphone permission was declined.","no-speech":"No speech heard.",upstream_error:"The speech service had a problem."};
-
-// live captions
-let capText="",capPart="";
-function drawCap(){const c=$("cap");c.textContent=capText;if(capPart){const i=document.createElement("i");i.textContent=capPart;c.appendChild(i)}c.scrollTop=c.scrollHeight}
-$("cs").onclick=()=>{
- if(listening){unlisten();$("cs").textContent="🎤 Start live captions";$("cst").textContent="Stopped.";return}
- const ok=listen((t,f)=>{if(f){capText+=t;capPart=""}else capPart=t;drawCap()},why=>{$("cs").textContent="🎤 Start live captions";$("cst").textContent=why&&why!=="stopped"?(WHY[why]||"Stopped."):"Stopped."});
- if(!ok){$("cst").textContent="Live captions need Chrome, Edge or the Claude app on a computer or Android phone.";return}
- $("cs").textContent="⏹ Stop captions";$("cst").textContent="Listening… speak now.";};
-$("cc").onclick=()=>{capText="";capPart="";drawCap()};
-$("cp2").onclick=()=>copy(capText.trim());
-$("cr").onclick=()=>{if(!speak(capText))say_("There are no captions to read yet")};
-async function copy(t){try{await navigator.clipboard.writeText(t);say_("Copied")}catch(e){say_("Could not copy. Select the text and copy it yourself.")}}
-
-// camera and photos
-let stream=null,blob=null,url="";
-function closeCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("camBox").hidden=true}
-$("camOn").onclick=async()=>{
- try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("vid").srcObject=stream;await $("vid").play();$("camBox").hidden=false;$("snap").focus();say_("Camera is on. Press Capture photo.")}
- catch(e){say_("The camera could not open here. Use the Take or choose a photo button instead.");$("out").textContent="The camera could not open here. Use “Take or choose a photo” instead.";$("pick").focus()}};
-$("camOff").onclick=()=>{closeCam();$("camOn").focus()};
-$("snap").onclick=()=>{const v=$("vid"),c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(b=>{closeCam();setImage(b)},"image/jpeg",.9)};
-$("pick").onclick=()=>$("file").click();
-$("file").onchange=e=>{if(e.target.files[0])setImage(e.target.files[0]);e.target.value=""};
-async function setImage(f){
- try{const bm=await createImageBitmap(f),s=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
-  blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("pv").src=url;$("pv").hidden=false;say_("Photo ready.");
-  if($("auto").checked)ask("d");}
- catch(e){say_("That file could not be opened as a picture.")}}
-
-// describe with Claude
-let busy=false;
-async function ask(kind){
- if(busy)return;if(!blob){say_("Take or choose a photo first.");$("camOn").focus();return}
- const q=$("qn").value.trim();if(kind==="q"&&!q){say_("Type or speak your question first.");$("qn").focus();return}
- const sample=window.claude&&claude.use?await claude.use("sample"):null;
- const lim=sample?await sample.limits().catch(()=>null):null;
- if(!lim||!lim.images){$("out").textContent="Picture descriptions are not available in this view. Open this page in Claude to use them.";return}
- const T={d:"Describe what is in the photo. Start with the single most important thing, then other objects and people, colours, and where things are (left, right, centre, near, far). Mention any visible text and anything that could be a safety concern, such as steps, traffic, heat or sharp objects.",
-  t:"Read out all visible text exactly, in reading order. If there is no text, say so. If it looks like a medicine label, a bill or a document with numbers, read the numbers slowly and carefully and tell the person to ask someone they trust to double-check.",
-  q:"Answer this question about the photo: "+q};
- const prompt="You are helping a blind or low-vision person understand a photo. Answer in "+langName()+". Use short, plain sentences. Do not use markdown, bullet symbols or emoji. If you cannot tell something, say so honestly instead of guessing.\n\n"+T[kind];
- busy=true;$("out").setAttribute("aria-busy","true");$("out").textContent="Looking at the picture…";["d1","d2","ask"].forEach(i=>$(i).disabled=true);say_("Looking at the picture");
- try{
-  const r=await sample(prompt,{images:[blob],cache:false,onText:({text})=>{$("out").textContent=text}});
-  $("out").textContent=r.text;$("oh").focus();if($("speakRes").checked)speak(r.text);
- }catch(e){$("out").textContent=e&&e.code==="not_granted"?"Permission to use Claude was declined. You can allow it from the page’s Permissions menu.":e&&e.code==="rate_limited"?"Too many requests. Please wait a moment and try again.":"Sorry, the picture could not be described. Please try again."}
- finally{busy=false;$("out").setAttribute("aria-busy","false");["d1","d2","ask"].forEach(i=>$(i).disabled=false)}}
-$("d1").onclick=()=>ask("d");$("d2").onclick=()=>ask("t");$("ask").onclick=()=>ask("q");
-$("qn").onkeydown=e=>{if(e.key==="Enter")ask("q")};
-$("rd").onclick=()=>{if(!speak($("out").textContent))say_("Nothing to read yet")};
-$("cp").onclick=()=>copy($("out").textContent);
-$("qmic").onclick=()=>{
- if(listening){unlisten();return}
- const ok=listen((t,f)=>{if(f){$("qn").value=($("qn").value+t).trim()}},why=>{$("qmic").textContent="🎤 Speak";if(why&&WHY[why])say_(WHY[why]);else if($("qn").value)ask("q")});
- if(!ok){say_("Speaking a question needs Chrome, Edge or the Claude app. Please type it instead.");return}
- $("qmic").textContent="⏹ Done";say_("Listening. Ask your question, then press Done.")};
+// Focused accessibility assistant chat
+const chatHistory=[];
+function addBubble(text,who){const b=document.createElement("div");b.className="bubble "+who;b.textContent=text;$("chatLog").appendChild(b);$("chatLog").scrollTop=$("chatLog").scrollHeight}
+async function sendChat(){const text=$("chatInput").value.trim();if(!text)return;$("chatInput").value="";addBubble(text,"user");chatHistory.push({role:"user",content:text});$("sendChat").disabled=true;try{const context=chatHistory.slice(-10).map(m=>(m.role==="user"?"User: ":"Assistant: ")+m.content).join("\n");const prompt="You are SenseAssist, an accessibility-focused assistant. Help with accessible communication, making information easier to understand, assistive technology basics, and practical inclusive design. Be respectful, clear, concise and supportive. Reply in the user's language when possible. Do not diagnose medical conditions, provide emergency response, or claim to replace a qualified professional. Do not request sensitive personal information. If the question is unrelated to accessibility, politely say this assistant is focused on accessibility support.\n\nConversation:\n"+context+"\nAssistant:";const result=await callAI(prompt,false);const answer=result&&result.text?result.text:String(result||"I couldn't create a response.");addBubble(answer,"ai");chatHistory.push({role:"assistant",content:answer})}catch(e){const msg=e.message==="AI_NOT_CONFIGURED"?"The AI service is not connected in this browser yet. To make chat work on the live website, we need to connect a secure backend and keep the API key on the server.":"Sorry, I couldn't get a response. Please try again.";addBubble(msg,"ai")}finally{$("sendChat").disabled=false;$("chatInput").focus()}}
+$("sendChat").onclick=sendChat;$("chatInput").onkeydown=e=>{if(e.key==="Enter")sendChat()};
+$("clearChat").onclick=()=>{chatHistory.length=0;$("chatLog").innerHTML="";addBubble("Conversation cleared. What accessibility-related task can I help with?","ai")};
+$("voiceChat").onclick=()=>{if(listening){stopRecognition();return}const target={status:$("captionStatus"),final:t=>{$("chatInput").value=( $("chatInput").value+" "+t).trim()},onStop:()=>{if($("chatInput").value.trim())sendChat()}};if(startRecognition(target))$("chatInput").placeholder="Listening…"};
 </script>
 </body>
 </html>
