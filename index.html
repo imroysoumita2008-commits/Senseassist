@@ -639,7 +639,8 @@ applyLanguage();
 .account-dialog-head h2{margin:0;font-size:1.35rem}
 .account-close{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:1.25rem}
 .account-dialog .profile-card{margin-top:0}
-.account-dialog .settings-card{margin-top:14px}
+.account-dialog .settings-card{display:block!important;margin-top:14px}
+.account-dialog .settings-grid{grid-template-columns:1fr}
 .account-dialog #logoutButton{width:100%;margin-top:14px}
 @media(max-width:620px){.tools #accountButton{grid-column:auto}.account-overlay{padding:8px;align-items:flex-start}.account-dialog{margin:12px 0;max-height:calc(100vh - 24px);padding:14px;border-radius:18px}}
 
@@ -738,6 +739,7 @@ applyLanguage();
  <div class="account-dialog">
   <div class="account-dialog-head"><h2 id="accountDialogTitle">Your account</h2><button class="account-close" id="closeAccount" type="button" aria-label="Close account settings">×</button></div>
   <div id="accountProfileSlot"></div>
+  <div id="accountPreferencesSlot"></div>
   <div id="accountLogoutSlot"></div>
  </div>
 </div>
@@ -747,9 +749,11 @@ applyLanguage();
  const open=document.getElementById("accountButton");
  const close=document.getElementById("closeAccount");
  const profile=document.querySelector(".profile-card");
+ const preferences=document.querySelector(".settings-card");
  const logout=document.getElementById("logoutButton");
- if(!overlay||!open||!profile||!logout)return;
+ if(!overlay||!open||!profile||!preferences||!logout)return;
  document.getElementById("accountProfileSlot").appendChild(profile);
+ document.getElementById("accountPreferencesSlot").appendChild(preferences);
  document.getElementById("accountLogoutSlot").appendChild(logout);
  function show(){overlay.classList.add("open");document.body.style.overflow="hidden";close.focus()}
  function hide(){overlay.classList.remove("open");document.body.style.overflow="";open.focus()}
