@@ -14,11 +14,38 @@
 @media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;display:block}.brand{display:none}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow-x:auto;gap:5px}.nav button{white-space:nowrap;padding:10px}.main{padding-top:20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.top{align-items:flex-start;flex-direction:column}.welcome{grid-template-columns:1fr}.welcome .orb{display:none}.cards,.workspace{grid-template-columns:1fr}.nav button{font-size:.86rem}.nav .ico{display:none}.chatcompose{flex-wrap:wrap}.chatcompose input{flex-basis:100%}}
 :root[data-large=true]{font-size:118%}
+
+[hidden]{display:none!important}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 15%,#dce8ff 0,transparent 32%),radial-gradient(circle at 85% 80%,#d8f6ee 0,transparent 30%),var(--bg)}
+.auth-card{width:min(100%,460px);background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,5vw,38px);box-shadow:var(--shadow)}
+.auth-logo{display:flex;align-items:center;gap:12px;margin-bottom:26px}.auth-logo .brandmark{flex:none}
+.auth-card h1{font-size:2rem;line-height:1.15;letter-spacing:-.04em;margin:0 0 8px}.auth-card>p{color:var(--muted);margin:0 0 22px}
+.auth-card .field{margin:14px 0}.auth-card .btn{width:100%;margin-top:8px}.auth-switch{border:0;background:none;color:var(--brand);font-weight:750;padding:12px 4px}.auth-message{min-height:24px;margin-top:12px;color:var(--muted);font-size:.9rem}.auth-message.error{color:#c43b46}.auth-message.success{color:var(--accent)}
+
 </style>
 </head>
 <body>
+
+<section class="auth-screen" id="authScreen" aria-labelledby="authTitle">
+ <div class="auth-card">
+  <div class="auth-logo"><div class="brandmark" aria-hidden="true">S</div><div><strong>SenseAssist</strong><div class="muted small">Accessibility, made simpler</div></div></div>
+  <div class="eyebrow">Your accessible workspace</div>
+  <h1 id="authTitle">Welcome back</h1>
+  <p id="authSubtitle">Sign in to continue to your SenseAssist tools.</p>
+  <form id="authForm">
+   <label class="field" for="authEmail">Email address<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+   <label class="field" for="authPassword">Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required></label>
+   <button class="btn primary" id="authSubmit" type="submit">Sign in</button>
+  </form>
+  <button class="auth-switch" id="authMode" type="button">New to SenseAssist? Create an account</button>
+  <button class="auth-switch" id="resetPassword" type="button">Forgot password?</button>
+  <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+  <p class="muted small" style="margin:18px 0 0">Your account is managed securely by Firebase Authentication. Never share your password.</p>
+ </div>
+</section>
+
 <a class="skip" href="#main">Skip to main content</a>
-<div class="shell">
+<div class="shell" id="appShell" hidden>
 <aside aria-label="Main navigation">
  <div class="brand"><div class="brandmark" aria-hidden="true">S</div><div><strong>SenseAssist</strong><small>Accessibility, made simpler</small></div></div>
  <div class="navlabel">WORKSPACE</div>
@@ -33,7 +60,7 @@
 </aside>
 <main class="main" id="main">
  <header class="top"><div><div class="eyebrow">Your accessible workspace</div><h1 id="pageTitle">Welcome to SenseAssist</h1></div>
- <div class="tools"><label class="sr" for="language">Language</label><select id="language" aria-label="Language"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select><button id="textSize" aria-label="Toggle larger text">A+ Text</button><button id="theme" aria-label="Change colour theme">◐ Theme</button></div></header>
+ <div class="tools"><label class="sr" for="language">Language</label><select id="language" aria-label="Language"><option value="en-IN">English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select><button id="textSize" aria-label="Toggle larger text">A+ Text</button><button id="theme" aria-label="Change colour theme">◐ Theme</button><span id="accountEmail" class="muted small" aria-live="polite"></span><button id="logoutButton" class="btn" type="button">Sign out</button></div></header>
 
  <section class="panel active" id="page-home">
   <div class="welcome"><div><div class="eyebrow" style="color:#d7e3ff">A little more independence, every day</div><h2>Technology that listens, reads and helps you understand.</h2><p>Explore tools built to make everyday information easier to access — whether you prefer listening, reading captions or understanding a picture.</p><button class="btn" data-go="vision">Explore Vision AI →</button></div><div class="orb" aria-hidden="true">✧</div></div>
@@ -134,5 +161,87 @@ $("sendChat").onclick=sendChat;$("chatInput").onkeydown=e=>{if(e.key==="Enter")s
 $("clearChat").onclick=()=>{chatHistory.length=0;$("chatLog").innerHTML="";addBubble("Conversation cleared. What accessibility-related task can I help with?","ai")};
 $("voiceChat").onclick=()=>{if(listening){stopRecognition();return}const target={status:$("captionStatus"),final:t=>{$("chatInput").value=( $("chatInput").value+" "+t).trim()},onStop:()=>{if($("chatInput").value.trim())sendChat()}};if(startRecognition(target))$("chatInput").placeholder="Listening…"};
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const firebaseConfig = {
+ apiKey: "AIzaSyCAvyJ9mEwORh-Y0D-AE2YnW5ZsSf527rY",
+ authDomain: "senseassist-d8374.firebaseapp.com",
+ projectId: "senseassist-d8374",
+ storageBucket: "senseassist-d8374.firebasestorage.app",
+ messagingSenderId: "954625994733",
+ appId: "1:954625994733:web:b70584f5b6fe228b7181e4",
+ measurementId: "G-NZQ1234BKE"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const authScreen = document.getElementById("authScreen");
+const appShell = document.getElementById("appShell");
+const authForm = document.getElementById("authForm");
+const authEmail = document.getElementById("authEmail");
+const authPassword = document.getElementById("authPassword");
+const authSubmit = document.getElementById("authSubmit");
+const authMode = document.getElementById("authMode");
+const authMessage = document.getElementById("authMessage");
+const authTitle = document.getElementById("authTitle");
+const authSubtitle = document.getElementById("authSubtitle");
+const resetPassword = document.getElementById("resetPassword");
+let createAccount = false;
+function showMessage(message, kind="") { authMessage.textContent = message; authMessage.className = "auth-message " + kind; }
+function friendlyError(error) {
+ const codes = {
+  "auth/invalid-email":"Please enter a valid email address.",
+  "auth/invalid-credential":"Email or password is incorrect.",
+  "auth/user-not-found":"No account was found for this email. Create an account first.",
+  "auth/email-already-in-use":"An account already exists for this email. Please sign in.",
+  "auth/weak-password":"Choose a password with at least 6 characters.",
+  "auth/too-many-requests":"Too many attempts. Please wait a little and try again.",
+  "auth/network-request-failed":"Network problem. Check your connection and try again."
+ };
+ return codes[error.code] || "Authentication could not be completed. Please try again.";
+}
+authMode.addEventListener("click", () => {
+ createAccount = !createAccount;
+ authTitle.textContent = createAccount ? "Create your account" : "Welcome back";
+ authSubtitle.textContent = createAccount ? "Create an account to access your SenseAssist tools." : "Sign in to continue to your SenseAssist tools.";
+ authSubmit.textContent = createAccount ? "Create account" : "Sign in";
+ authPassword.autocomplete = createAccount ? "new-password" : "current-password";
+ authMode.textContent = createAccount ? "Already have an account? Sign in" : "New to SenseAssist? Create an account";
+ resetPassword.hidden = createAccount;
+ showMessage("");
+});
+authForm.addEventListener("submit", async event => {
+ event.preventDefault();
+ authSubmit.disabled = true;
+ showMessage(createAccount ? "Creating your account…" : "Signing you in…");
+ try {
+  if (createAccount) await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+  else await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+ } catch (error) { showMessage(friendlyError(error), "error"); }
+ finally { authSubmit.disabled = false; }
+});
+resetPassword.addEventListener("click", async () => {
+ const email = authEmail.value.trim();
+ if (!email) { showMessage("Enter your email address first, then choose Forgot password.", "error"); authEmail.focus(); return; }
+ try { await sendPasswordResetEmail(auth, email); showMessage("Password reset email sent. Check your inbox.", "success"); }
+ catch (error) { showMessage(friendlyError(error), "error"); }
+});
+document.getElementById("logoutButton").addEventListener("click", async () => {
+ try { await signOut(auth); } catch (error) { showMessage("Could not sign out. Please try again.", "error"); }
+});
+onAuthStateChanged(auth, user => {
+ if (user) {
+  authScreen.hidden = true;
+  appShell.hidden = false;
+  const email = document.getElementById("accountEmail");
+  if (email) email.textContent = user.email || "Signed in";
+ } else {
+  appShell.hidden = true;
+  authScreen.hidden = false;
+ }
+});
+</script>
+
 </body>
 </html>
