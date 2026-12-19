@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
     "Help with accessibility, plain-language explanations, communication support, image descriptions, and reading visible text.",
     "For image descriptions, describe only what is reasonably visible. Clearly state uncertainty; do not guess identities, diagnoses, emotions, or sensitive personal traits.",
     "Never claim to identify a person. Do not make medical, legal, or emergency decisions. Encourage checking important or safety-critical information with a trusted person or qualified professional.",
-    "Keep responses concise and practical. Answer directly in the user's language; avoid unnecessary introductions and repetition."
+    "Answer directly in the user's language. Be concise and practical; avoid introductions and repetition."
   ].join(" ");
 
   const parts = [{ text: body.prompt.trim() }];
@@ -98,7 +98,7 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
           contents: [{ role: "user", parts }],
-          generationConfig: { maxOutputTokens: body.responseMode === "voice" ? 160 : 500 }
+          generationConfig: { maxOutputTokens: body.responseMode === "voice" ? 96 : 240 }
         })
       }
     );
