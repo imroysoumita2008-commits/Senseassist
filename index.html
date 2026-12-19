@@ -140,11 +140,10 @@ aside{box-shadow:8px 0 30px #17233808}
  <nav class="nav">
   <button data-page="home" aria-current="page"><span class="ico">⌂</span>Overview</button>
   <button data-page="vision"><span class="ico">◉</span>Vision AI</button>
-  <button data-page="hearing"><span class="ico">♫</span>Live captions</button>
-  <button data-page="reader"><span class="ico">◖</span>Read aloud</button>
+  <button data-page="hearing"><span class="ico">♫</span>Speech & Audio</button>
   <button data-page="assistant"><span class="ico">✦</span>Accessibility AI</button>
  </nav>
- <div class="sidefoot"><strong>Designed for everyone.</strong><br>Use the accessibility controls to adjust text and contrast to your comfort.</div>
+ <div class="sidefoot"><strong>Designed for everyone.</strong><br>Tools to help you read, listen and understand information.</div>
 </aside>
 <main class="main" id="main">
  <header class="top"><div><div class="eyebrow">Your accessible workspace</div><h1 id="pageTitle">Welcome to SenseAssist</h1></div>
@@ -156,8 +155,7 @@ aside{box-shadow:8px 0 30px #17233808}
   <div class="sectionhead"><div><h2>Your accessibility tools</h2><p>Choose what you need right now.</p></div></div>
   <div class="cards">
    <article class="feature"><div class="symbol">📷</div><h3>Vision AI</h3><p>Get a plain-language description of a photo or read visible text aloud.</p><button class="btn" data-go="vision">Open Vision AI</button></article>
-   <article class="feature"><div class="symbol">🎙️</div><h3>Live captions</h3><p>Turn nearby speech into large, easy-to-read captions.</p><button class="btn" data-go="hearing">Start captions</button></article>
-   <article class="feature"><div class="symbol">🔊</div><h3>Read aloud</h3><p>Listen to typed or pasted text using your device's voice.</p><button class="btn" data-go="reader">Open reader</button></article>
+   <article class="feature"><div class="symbol">🎙️</div><h3>Speech & Audio</h3><p>Turn speech into captions or listen to written text with text-to-speech.</p><button class="btn" data-go="hearing">Open speech tools</button></article>
   </div>
   <div class="sectionhead"><div><h2>Accessibility AI guide</h2><p>Ask for help with accessible ways to do everyday tasks.</p></div></div>
   <article class="feature"><div class="symbol">✦</div><h3>A helpful, focused assistant</h3><p>Ask for simple explanations, communication support, or ideas for making information more accessible.</p><button class="btn" data-go="assistant">Chat with the AI guide</button></article>
@@ -180,12 +178,10 @@ aside{box-shadow:8px 0 30px #17233808}
  </section>
 
  <section class="panel" id="page-hearing">
-  <div class="sectionhead"><div><h2>Live captions</h2><p>Follow conversations with speech-to-text captions.</p></div></div>
-  <div class="card"><div class="row"><button class="btn primary" id="startCaptions">🎙 Start captions</button><button class="btn" id="clearCaptions">Clear</button><button class="btn" id="copyCaptions">Copy transcript</button><button class="btn" id="speakCaptions">🔊 Read captions</button></div><div id="captionStatus" class="status" role="status">Microphone is off.</div><div id="captionText" class="caption" tabindex="0" aria-label="Live captions appear here">Your captions will appear here…</div><p class="muted small">Your browser may ask for microphone permission. Speech recognition availability and language support vary by browser and device.</p></div>
- </section>
-
- <section class="panel" id="page-reader">
-  <div class="sectionhead"><div><h2>Read text aloud</h2><p>Listen to text using your device's built-in speech voice.</p></div></div>
+  <div class="sectionhead"><div><h2>Speech & Audio</h2><p>One workspace for turning speech into text and text into speech.</p></div></div>
+  <div class="sectionhead"><div><h3>Live captions</h3><p>Convert nearby speech into easy-to-read text.</p></div></div>
+  <div class="card"><div class="row"><button class="btn primary" id="startCaptions">🎙 Start captions</button><button class="btn" id="clearCaptions">Clear</button><button class="btn" id="copyCaptions">Copy transcript</button><button class="btn" id="speakCaptions">🔊 Read captions aloud</button></div><div id="captionStatus" class="status" role="status">Microphone is off.</div><div id="captionText" class="caption" tabindex="0" aria-label="Live captions appear here">Your captions will appear here…</div><p class="muted small">Your browser may ask for microphone permission. Speech recognition availability and language support vary by browser and device.</p></div>
+  <div class="sectionhead"><div><h3>Read text aloud</h3><p>Listen to typed or pasted text using your device's voice.</p></div></div>
   <div class="card"><label class="field" for="readerText">Text to read<textarea id="readerText" placeholder="Type or paste the text you want to hear…"></textarea></label><div class="row"><button class="btn primary" id="speakText">▶ Speak</button><button class="btn" id="pauseText">Pause</button><button class="btn" id="stopText">Stop</button><button class="btn" id="clearText">Clear</button></div><div class="workspace"><label class="field">Voice<select id="voiceSelect"></select></label><label class="field">Speaking speed <span id="rateValue" class="muted">1.0×</span><input id="speechRate" type="range" min=".5" max="1.8" value="1" step=".1"></label></div><div id="speechStatus" class="status" role="status">Ready.</div></div>
  </section>
 
@@ -198,8 +194,8 @@ aside{box-shadow:8px 0 30px #17233808}
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const labels={home:"Welcome to SenseAssist",vision:"Vision AI",hearing:"Live captions",reader:"Read text aloud",assistant:"Accessibility AI guide"};
-function go(page){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>{if(b.dataset.page===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("pageTitle").textContent=labels[page];if(page!=="vision")closeCamera();if(page==="reader")loadVoices()}
+const labels={home:"Welcome to SenseAssist",vision:"Vision AI",hearing:"Speech & Audio",assistant:"Accessibility AI guide"};
+function go(page){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>{if(b.dataset.page===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("pageTitle").textContent=labels[page];if(page!=="vision")closeCamera();if(page==="hearing")loadVoices()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 let large=false,theme="light";function applyTextSize(){document.documentElement.dataset.large=large?"true":"false";$("textSize").textContent=large?"A− Text":"A+ Text"}function applyTheme(){document.documentElement.dataset.theme=theme;const dark=theme==="dark";$("theme").textContent=dark?"☀ Light mode":"☾ Dark mode";$("theme").setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");$("theme").setAttribute("aria-pressed",dark?"true":"false")}$("textSize").onclick=()=>{large=!large;applyTextSize();document.getElementById("savedTextSize").value=large?"large":"normal";document.getElementById("savedTextSize").dispatchEvent(new Event("change"))};
