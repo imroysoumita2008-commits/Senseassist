@@ -1,4 +1,4 @@
-const MODEL = "anthropic/claude-sonnet-4.6";
+const MODEL = "gemini-3.8-flash";
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 12;
 const requestCounts = new Map();
@@ -33,10 +33,10 @@ module.exports = async function handler(req, res) {
     return send(res, 429, { error: "Too many requests. Please wait a minute and try again." });
   }
 
-  const apiKey = process.env.AI_GATEWAY_API_KEY || req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return send(res, 503, {
-      error: "AI is not configured yet. Add AI_GATEWAY_API_KEY in the Vercel project environment variables."
+      error: "AI is not configured yet. Add GEMINI_API_KEY in the Vercel project environment variables."
     });
   }
 
@@ -56,17 +56,6 @@ module.exports = async function handler(req, res) {
     return send(res, 413, { error: "Please shorten your message and try again." });
   }
 
-  const content = [{ type: "text", text: body.prompt.trim() }];
-  if (task === "vision") {
-    if (typeof body.image !== "string" || !/^data:image\/(jpeg|png|webp);base64,/.test(body.image)) {
-      return send(res, 400, { error: "Please upload a JPG, PNG or WebP image." });
-    }
-    if (body.image.length > 4_000_000) {
-      return send(res, 413, { error: "That image is too large. Please choose a smaller image." });
-    }
-    content.push({ type: "image_url", image_url: { url: body.image } });
-  }
-
   const system = [
     "You are SenseAssist, an accessibility assistant for a general audience that may include children and teenagers.",
     "Use age-appropriate, respectful, non-explicit language. Do not provide sexual content, dangerous instructions, or instructions for self-harm.",
@@ -76,41 +65,59 @@ module.exports = async function handler(req, res) {
     "Keep responses clear, concise, and in the language requested by the user."
   ].join(" ");
 
+  const parts = [{ text: body.prompt.trim() }];
+  if (task === "vision") {
+    if (typeof body.image !== "string" || !/^data:image\/(jpeg|png|webp);base64,/.test(body.image)) {
+      return send(res, 400, { error: "Please upload a JPG, PNG or WebP image." });
+    }
+    if (body.image.length > 4_000_000) {
+      return send(res, 413, { error: "That image is too large. Please choose a smaller image." });
+    }
+    const match = body.image.match(/^data:(image\/(?:jpeg|png|webp));base64,([\s\S]+)$/);
+    if (!match) return send(res, 400, { error: "The image could not be read. Please choose it again." });
+    parts.push({ inlineData: { mimeType: match[1], data: match[2] } });
+  }
+
   try {
-    const upstream = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + apiKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: task === "vision" ? content : body.prompt.trim() }
-        ],
-        max_tokens: 1000,
-        temperature: 0.4
-      })
-    });
+    const upstream = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
+      {
+        method: "POST",
+        headers: {
+          "x-goog-api-key": apiKey,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: system }] },
+          contents: [{ role: "user", parts }],
+          generationConfig: { maxOutputTokens: 1000 }
+        })
+      }
+    );
 
     const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      console.error("AI Gateway request failed:", upstream.status, result.error?.message || "Unknown gateway error");
-      return send(res, upstream.status === 429 ? 429 : 502, {
-        error: upstream.status === 429
-          ? "The AI service is busy. Please wait a moment and try again."
-          : "The AI service could not complete that request. Please try again later."
-      });
+      console.error("Gemini API request failed with status:", upstream.status);
+      if (upstream.status === 429) {
+        return send(res, 429, { error: "The AI service is busy or its usage limit has been reached. Please try again later." });
+      }
+      if (upstream.status === 400 || upstream.status === 403 || upstream.status === 401) {
+        return send(res, 502, { error: "Gemini could not accept the request. Please check the API key and API access settings in Vercel." });
+      }
+      return send(res, 502, { error: "The AI service could not complete that request. Please try again later." });
     }
 
-    const answer = result.choices?.[0]?.message?.content;
-    if (typeof answer !== "string" || !answer.trim()) {
+    const answer = (result.candidates?.[0]?.content?.parts || [])
+      .map(part => typeof part.text === "string" ? part.text : "")
+      .join("")
+      .trim();
+
+    if (!answer) {
       return send(res, 502, { error: "The AI service returned an empty response. Please try again." });
     }
-    return send(res, 200, { text: answer.trim() });
+    return send(res, 200, { text: answer });
   } catch (error) {
-    console.error("AI endpoint error:", error);
+    console.error("AI endpoint error:", error?.message || "Unknown error");
     return send(res, 500, { error: "Something went wrong while contacting the AI service." });
   }
 };
