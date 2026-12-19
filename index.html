@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SenseAssist</title>
+<meta name="claude:search" content="SenseAssist is an accessibility tool for blind, low-vision, deaf and hard-of-hearing people. It reads typed text aloud, shows live speech captions in large type, and describes photos or camera pictures in plain language, reads text in photos, and answers questions about them. Large buttons, text size control, dark and high-contrast themes, Hindi, Bengali and English.">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#101828;--mute:#475467;--line:#cfd6e0;--a:#1d4ed8;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#131c2e;--ink:#eef2f9;--mute:#aab6c8;--line:#2c3a52;--a:#7aa2ff;--on:#08111f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#131c2e;--ink:#eef2f9;--mute:#aab6c8;--line:#2c3a52;--a:#7aa2ff;--on:#08111f;color-scheme:dark}
+:root[data-theme="contrast"]{--bg:#000;--card:#000;--ink:#ffee00;--mute:#fff;--line:#fff;--a:#ffee00;--on:#000;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--a);color:var(--on);padding:10px 14px;border-radius:8px;z-index:9}.skip:focus{top:8px}
+h1{margin:0;font-size:1.6rem}h2{margin:0 0 8px;font-size:1.3rem}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select{min-height:56px;border-radius:14px;padding:10px 18px;border:2px solid var(--line);background:var(--card);cursor:pointer}
+button.p{background:var(--a);color:var(--on);border-color:var(--a);font-weight:700}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--a);outline-offset:3px}
+:root[data-theme="contrast"] button:focus-visible{outline-color:#fff}
+button:disabled{opacity:.55;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.tabs button{font-size:1.1rem;text-align:left}.tabs button[aria-selected="true"]{background:var(--a);color:var(--on);border-color:var(--a);font-weight:700}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);font-size:1.15rem}
+input[type=text]{width:100%;min-height:56px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+label{display:grid;gap:4px;font-weight:600}input[type=range]{width:100%;accent-color:var(--a);min-height:36px}
+.out{white-space:pre-wrap;font-size:1.25rem;line-height:1.7;padding:14px;border:2px dashed var(--line);border-radius:14px;min-height:90px;margin-top:12px}
+.cap{font-size:clamp(1.8rem,6vw,3rem);line-height:1.35;min-height:260px;padding:16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);max-height:60vh;overflow:auto}
+.cap i{font-style:normal;color:var(--mute)}
+img.pv,video{width:100%;max-height:380px;object-fit:contain;border-radius:14px;background:#000;display:block}
+.note{color:var(--mute);font-size:.95rem}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500}.chk input{width:26px;height:26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <header class="bar">
+    <h1>SenseAssist</h1>
+    <div class="row" style="margin:0">
+      <label class="sr" for="lang">Language</label><select id="lang"></select>
+      <button id="fm" aria-label="Smaller text">A−</button><button id="fp" aria-label="Bigger text">A+</button>
+      <button id="th" aria-label="Change colours">Colours: Auto</button>
+    </div>
+  </header>
+  <div class="tabs" role="tablist" aria-label="Tools">
+    <button role="tab" id="t-see" aria-selected="true" aria-controls="p-see">📷 Camera and photos</button>
+    <button role="tab" id="t-read" aria-selected="false" aria-controls="p-read">🔊 Read text aloud</button>
+    <button role="tab" id="t-hear" aria-selected="false" aria-controls="p-hear">👂 Live captions</button>
+  </div>
+  <main id="main">
+    <section id="p-see" role="tabpanel" aria-labelledby="t-see" class="card">
+      <h2>Understand a picture</h2>
+      <p class="note">Take a photo or choose one. SenseAssist will describe it in plain words and can read any text on it.</p>
+      <div class="row">
+        <button class="p" id="camOn">Open camera</button>
+        <button id="pick">Take or choose a photo</button>
+        <input type="file" id="file" accept="image/*" capture="environment" class="sr" tabindex="-1" aria-hidden="true">
+      </div>
+      <div id="camBox" hidden>
+        <video id="vid" playsinline muted aria-label="Camera view"></video>
+        <div class="row"><button class="p" id="snap">Capture photo</button><button id="camOff">Close camera</button></div>
+      </div>
+      <img class="pv" id="pv" alt="Your photo" hidden>
+      <div class="row">
+        <button class="p" id="d1">Describe the picture</button>
+        <button id="d2">Read the text in it</button>
+      </div>
+      <label for="qn">Ask a question about the picture</label>
+      <div class="row" style="margin-top:4px"><input type="text" id="qn" style="flex:1;min-width:200px" placeholder="For example: what colour is the shirt?"><button id="ask">Ask</button><button id="qmic" aria-label="Speak your question">🎤 Speak</button></div>
+      <label class="chk"><input type="checkbox" id="auto" checked> Describe automatically after each photo</label>
+      <label class="chk"><input type="checkbox" id="speakRes" checked> Read answers aloud</label>
+      <h2 id="oh" tabindex="-1" style="margin-top:16px">Result</h2>
+      <div class="out" id="out" aria-live="polite" aria-busy="false">Nothing yet.</div>
+      <div class="row"><button id="rd">🔊 Read again</button><button id="stopS">Stop speaking</button><button id="cp">Copy</button></div>
+      <p class="note">AI can make mistakes. Do not rely on it alone for medicine, money, traffic or other safety decisions. Ask someone you trust to check.</p>
+    </section>
+
+    <section id="p-read" role="tabpanel" aria-labelledby="t-read" class="card" hidden>
+      <h2>Read text aloud</h2>
+      <label for="txt">Type or paste text</label>
+      <textarea id="txt" placeholder="Paste a caption, message or article here"></textarea>
+      <div class="row"><button class="p" id="sp">▶ Speak</button><button id="pa">⏸ Pause</button><button id="st">⏹ Stop</button><button id="clr">Clear</button></div>
+      <div class="row">
+        <label style="flex:1;min-width:220px">Voice<select id="voice"></select></label>
+        <label style="flex:1;min-width:220px">Speed: <span id="rv">1</span><input type="range" id="rate" min="0.5" max="1.8" step="0.1" value="1"></label>
+      </div>
+      <p class="note" id="nots" hidden>This browser cannot speak text aloud.</p>
+    </section>
+
+    <section id="p-hear" role="tabpanel" aria-labelledby="t-hear" class="card" hidden>
+      <h2>Live captions</h2>
+      <p class="note">Press Start and let people speak near your device. Their words appear here in large letters.</p>
+      <div class="row"><button class="p" id="cs">🎤 Start live captions</button><button id="cc">Clear</button><button id="cp2">Copy</button><button id="cr">🔊 Read aloud</button></div>
+      <p id="cst" class="note" role="status">Not listening.</p>
+      <div class="cap" id="cap" tabindex="0" aria-label="Captions"></div>
+    </section>
+  </main>
+  <div id="live" class="sr" aria-live="polite"></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const LANGS=[["en-IN","English (India)","English"],["hi-IN","Hindi","Hindi"],["bn-IN","Bengali","Bengali"],["en-US","English (US)","English"]];
+LANGS.forEach(l=>$("lang").add(new Option(l[1],l[0])));
+const lang=()=>$("lang").value,langName=()=>LANGS.find(l=>l[0]===lang())[2];
+const say_=m=>{$("live").textContent="";setTimeout(()=>{$("live").textContent=m},60)};
+let prefs={theme:"auto",size:100};try{prefs={...prefs,...JSON.parse(localStorage.getItem("sense")||"{}")}}catch(e){}
+const THEMES=["auto","light","dark","contrast"],TN={auto:"Auto",light:"Light",dark:"Dark",contrast:"High contrast"};
+function applyPrefs(){const r=document.documentElement;prefs.theme==="auto"?r.removeAttribute("data-theme"):r.dataset.theme=prefs.theme;r.style.fontSize=prefs.size+"%";$("th").textContent="Colours: "+TN[prefs.theme];try{localStorage.setItem("sense",JSON.stringify(prefs))}catch(e){}}
+$("th").onclick=()=>{prefs.theme=THEMES[(THEMES.indexOf(prefs.theme)+1)%4];applyPrefs();say_("Colours: "+TN[prefs.theme])};
+$("fp").onclick=()=>{prefs.size=Math.min(160,prefs.size+15);applyPrefs();say_("Text bigger")};
+$("fm").onclick=()=>{prefs.size=Math.max(85,prefs.size-15);applyPrefs();say_("Text smaller")};
+applyPrefs();
+
+// tabs
+const TABS=["see","read","hear"];
+function tab(k){TABS.forEach(x=>{$("t-"+x).setAttribute("aria-selected",x===k);$("p-"+x).hidden=x!==k});if(k!=="see")closeCam()}
+TABS.forEach(k=>$("t-"+k).onclick=()=>tab(k));
+
+// speaking
+const canSpeak="speechSynthesis" in window;let voices=[];
+function fillVoices(){if(!canSpeak)return;voices=speechSynthesis.getVoices();const pre=lang().slice(0,2),l=voices.filter(v=>v.lang.toLowerCase().startsWith(pre));$("voice").innerHTML="";(l.length?l:voices).forEach(v=>$("voice").add(new Option(v.name+" ("+v.lang+")",v.name)))}
+if(canSpeak){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}else $("nots").hidden=false;
+$("lang").onchange=fillVoices;
+$("rate").oninput=()=>$("rv").textContent=$("rate").value;
+function speak(text){
+ if(!canSpeak||!text.trim())return false;speechSynthesis.cancel();
+ (text.match(/[^.!?।\n]+[.!?।]*/g)||[text]).forEach(p=>{if(!p.trim())return;const u=new SpeechSynthesisUtterance(p.trim());u.lang=lang();u.rate=+$("rate").value;const v=voices.find(x=>x.name===$("voice").value);if(v)u.voice=v;speechSynthesis.speak(u)});return true}
+$("sp").onclick=()=>{if(!speak($("txt").value))say_("Type or paste some text first")};
+$("pa").onclick=()=>{if(!canSpeak)return;if(speechSynthesis.paused){speechSynthesis.resume();$("pa").textContent="⏸ Pause"}else{speechSynthesis.pause();$("pa").textContent="▶ Resume"}};
+$("st").onclick=$("stopS").onclick=()=>{if(canSpeak)speechSynthesis.cancel();$("pa").textContent="⏸ Pause"};
+$("clr").onclick=()=>{$("txt").value="";$("txt").focus()};
+
+// listening (speech to text)
+let D=null,sink=null,rec=null,listening=false;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(window.claude&&claude.use)claude.use("dictation").then(d=>{if(!d)return;D=d;d.onPartial(e=>sink&&sink(e.text,false));d.onFinal(e=>sink&&sink(e.text,true));d.onState(e=>{listening=e.state!=="idle";if(!listening&&sink&&sink.end)sink.end(e.reason)})}).catch(()=>{});
+function listen(cb,end){ // must be called straight from a click
+ sink=cb;sink.end=end;
+ if(D){const lg=lang().startsWith("en")?undefined:lang();D.start(lg?{language:lg}:undefined).catch(e=>{listening=false;end&&end(e.code)});listening=true;return true}
+ if(SR){rec=new SR();rec.lang=lang();rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let part="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)cb(" "+r[0].transcript.trim(),true);else part+=r[0].transcript}cb(part,false)};
+  rec.onend=()=>{listening=false;end&&end("stopped")};rec.onerror=e=>{end&&end(e.error)};rec.start();listening=true;return true}
+ return false}
+function unlisten(){if(D&&listening)D.stop().catch(()=>{});if(rec){try{rec.stop()}catch(e){}}listening=false}
+const WHY={not_granted:"Microphone permission was declined.",unavailable:"Captions are not available for this language here.",rate_limited:"Too many requests. Try again in a moment.","not-allowed":"Microphone permission was declined.","no-speech":"No speech heard.",upstream_error:"The speech service had a problem."};
+
+// live captions
+let capText="",capPart="";
+function drawCap(){const c=$("cap");c.textContent=capText;if(capPart){const i=document.createElement("i");i.textContent=capPart;c.appendChild(i)}c.scrollTop=c.scrollHeight}
+$("cs").onclick=()=>{
+ if(listening){unlisten();$("cs").textContent="🎤 Start live captions";$("cst").textContent="Stopped.";return}
+ const ok=listen((t,f)=>{if(f){capText+=t;capPart=""}else capPart=t;drawCap()},why=>{$("cs").textContent="🎤 Start live captions";$("cst").textContent=why&&why!=="stopped"?(WHY[why]||"Stopped."):"Stopped."});
+ if(!ok){$("cst").textContent="Live captions need Chrome, Edge or the Claude app on a computer or Android phone.";return}
+ $("cs").textContent="⏹ Stop captions";$("cst").textContent="Listening… speak now.";};
+$("cc").onclick=()=>{capText="";capPart="";drawCap()};
+$("cp2").onclick=()=>copy(capText.trim());
+$("cr").onclick=()=>{if(!speak(capText))say_("There are no captions to read yet")};
+async function copy(t){try{await navigator.clipboard.writeText(t);say_("Copied")}catch(e){say_("Could not copy. Select the text and copy it yourself.")}}
+
+// camera and photos
+let stream=null,blob=null,url="";
+function closeCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("camBox").hidden=true}
+$("camOn").onclick=async()=>{
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});$("vid").srcObject=stream;await $("vid").play();$("camBox").hidden=false;$("snap").focus();say_("Camera is on. Press Capture photo.")}
+ catch(e){say_("The camera could not open here. Use the Take or choose a photo button instead.");$("out").textContent="The camera could not open here. Use “Take or choose a photo” instead.";$("pick").focus()}};
+$("camOff").onclick=()=>{closeCam();$("camOn").focus()};
+$("snap").onclick=()=>{const v=$("vid"),c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(b=>{closeCam();setImage(b)},"image/jpeg",.9)};
+$("pick").onclick=()=>$("file").click();
+$("file").onchange=e=>{if(e.target.files[0])setImage(e.target.files[0]);e.target.value=""};
+async function setImage(f){
+ try{const bm=await createImageBitmap(f),s=Math.min(1,1280/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+  blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("pv").src=url;$("pv").hidden=false;say_("Photo ready.");
+  if($("auto").checked)ask("d");}
+ catch(e){say_("That file could not be opened as a picture.")}}
+
+// describe with Claude
+let busy=false;
+async function ask(kind){
+ if(busy)return;if(!blob){say_("Take or choose a photo first.");$("camOn").focus();return}
+ const q=$("qn").value.trim();if(kind==="q"&&!q){say_("Type or speak your question first.");$("qn").focus();return}
+ const sample=window.claude&&claude.use?await claude.use("sample"):null;
+ const lim=sample?await sample.limits().catch(()=>null):null;
+ if(!lim||!lim.images){$("out").textContent="Picture descriptions are not available in this view. Open this page in Claude to use them.";return}
+ const T={d:"Describe what is in the photo. Start with the single most important thing, then other objects and people, colours, and where things are (left, right, centre, near, far). Mention any visible text and anything that could be a safety concern, such as steps, traffic, heat or sharp objects.",
+  t:"Read out all visible text exactly, in reading order. If there is no text, say so. If it looks like a medicine label, a bill or a document with numbers, read the numbers slowly and carefully and tell the person to ask someone they trust to double-check.",
+  q:"Answer this question about the photo: "+q};
+ const prompt="You are helping a blind or low-vision person understand a photo. Answer in "+langName()+". Use short, plain sentences. Do not use markdown, bullet symbols or emoji. If you cannot tell something, say so honestly instead of guessing.\n\n"+T[kind];
+ busy=true;$("out").setAttribute("aria-busy","true");$("out").textContent="Looking at the picture…";["d1","d2","ask"].forEach(i=>$(i).disabled=true);say_("Looking at the picture");
+ try{
+  const r=await sample(prompt,{images:[blob],cache:false,onText:({text})=>{$("out").textContent=text}});
+  $("out").textContent=r.text;$("oh").focus();if($("speakRes").checked)speak(r.text);
+ }catch(e){$("out").textContent=e&&e.code==="not_granted"?"Permission to use Claude was declined. You can allow it from the page’s Permissions menu.":e&&e.code==="rate_limited"?"Too many requests. Please wait a moment and try again.":"Sorry, the picture could not be described. Please try again."}
+ finally{busy=false;$("out").setAttribute("aria-busy","false");["d1","d2","ask"].forEach(i=>$(i).disabled=false)}}
+$("d1").onclick=()=>ask("d");$("d2").onclick=()=>ask("t");$("ask").onclick=()=>ask("q");
+$("qn").onkeydown=e=>{if(e.key==="Enter")ask("q")};
+$("rd").onclick=()=>{if(!speak($("out").textContent))say_("Nothing to read yet")};
+$("cp").onclick=()=>copy($("out").textContent);
+$("qmic").onclick=()=>{
+ if(listening){unlisten();return}
+ const ok=listen((t,f)=>{if(f){$("qn").value=($("qn").value+t).trim()}},why=>{$("qmic").textContent="🎤 Speak";if(why&&WHY[why])say_(WHY[why]);else if($("qn").value)ask("q")});
+ if(!ok){say_("Speaking a question needs Chrome, Edge or the Claude app. Please type it instead.");return}
+ $("qmic").textContent="⏹ Done";say_("Listening. Ask your question, then press Done.")};
+</script>
+</body>
+</html>
