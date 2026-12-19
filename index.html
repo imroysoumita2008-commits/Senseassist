@@ -393,8 +393,9 @@ async function sendChat(){if(chatBusy)return;const text=$("chatInput").value.tri
 // Calm mode uses locally generated, soft ambient tones; playback is always user-started.
 let calmAudioContext=null,calmOscillators=[],calmGain=null;
 function stopCalmAudio(){
- if(calmAudioContext){try{calmGain?.gain.setTargetAtTime(0,calmAudioContext.currentTime,.08);calmOscillators.forEach(o=>{try{o.stop(calmAudioContext.currentTime+.35)}catch(_){}})}catch(_){}}
- calmOscillators=[];calmGain=null;
+ const context=calmAudioContext;
+ if(context){try{calmGain?.gain.setTargetAtTime(0,context.currentTime,.08);calmOscillators.forEach(o=>{try{o.stop(context.currentTime+.35)}catch(_){}});context.close().catch(()=>{})}catch(_){}}
+ calmAudioContext=null;calmOscillators=[];calmGain=null;
  const button=$("calmModeToggle");if(button){button.textContent="▶ Play soft music";button.setAttribute("aria-pressed","false")}
  if($("calmModeStatus"))$("calmModeStatus").textContent="Music is off. You choose when to play it.";
 }
