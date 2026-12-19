@@ -33,7 +33,7 @@ module.exports = async function handler(req, res) {
     return send(res, 429, { error: "Too many requests. Please wait a minute and try again." });
   }
 
-  const apiKey = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+  const apiKey = process.env.AI_GATEWAY_API_KEY || req.headers["x-vercel-oidc-token"] || process.env.VERCEL_OIDC_TOKEN;
   if (!apiKey) {
     return send(res, 503, {
       error: "AI is not configured yet. Add AI_GATEWAY_API_KEY in the Vercel project environment variables."
@@ -61,7 +61,7 @@ module.exports = async function handler(req, res) {
     if (typeof body.image !== "string" || !/^data:image\/(jpeg|png|webp);base64,/.test(body.image)) {
       return send(res, 400, { error: "Please upload a JPG, PNG or WebP image." });
     }
-    if (body.image.length > 5_500_000) {
+    if (body.image.length > 4_000_000) {
       return send(res, 413, { error: "That image is too large. Please choose a smaller image." });
     }
     content.push({ type: "image_url", image_url: { url: body.image } });
