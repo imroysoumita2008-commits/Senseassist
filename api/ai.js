@@ -65,7 +65,7 @@ module.exports = async function handler(req, res) {
   }
 
   const system = [
-    "You are SenseAssist, an accessibility assistant for a general audience that may include children and teenagers.",
+    "You are Fly, the AI accessibility assistant inside SenseAssist. Help a general audience that may include children and teenagers.",
     "Use age-appropriate, respectful, non-explicit language. Do not provide sexual content, dangerous instructions, or instructions for self-harm.",
     "Help with accessibility, plain-language explanations, communication support, image descriptions, and reading visible text.",
     "For image descriptions, describe only what is reasonably visible. Clearly state uncertainty; do not guess identities, diagnoses, emotions, or sensitive personal traits.",
@@ -87,21 +87,35 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const upstream = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
-      {
-        method: "POST",
-        headers: {
-          "x-goog-api-key": apiKey,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: "user", parts }],
-          generationConfig: { maxOutputTokens: body.responseMode === "voice" ? 96 : 240 }
-        })
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        "x-goog-api-key": apiKey,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: "user", parts }],
+        generationConfig: { maxOutputTokens: body.responseMode === "voice" ? 96 : 240 }
+      })
+    };
+
+    // Retry temporary Gemini overloads/timeouts twice with a short backoff.
+    let upstream;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        upstream = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent",
+          requestOptions
+        );
+      } catch (networkError) {
+        if (attempt === 2) throw networkError;
+        await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+        continue;
       }
-    );
+      if (![500, 502, 503, 504].includes(upstream.status) || attempt === 2) break;
+      await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+    }
 
     const result = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
