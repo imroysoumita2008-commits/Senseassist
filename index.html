@@ -47,6 +47,68 @@ aside{box-shadow:8px 0 30px #17233808}
 ::selection{background:color-mix(in srgb,var(--brand) 25%,transparent)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Mobile-first navigation and touch layout */
+@media (max-width: 620px) {
+  body { font-size: 15px; padding-bottom: 76px; }
+  .shell { display:block; }
+  aside {
+    position:fixed; inset:auto 0 0 0; z-index:50;
+    padding:7px max(8px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    background:color-mix(in srgb,var(--surface) 96%,transparent);
+    border:0; border-top:1px solid var(--line);
+    box-shadow:0 -8px 28px #17233818;
+    backdrop-filter:blur(16px);
+  }
+  .nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px; overflow:visible; }
+  .nav button {
+    min-width:0; min-height:56px; padding:6px 2px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    gap:3px; border-radius:12px; font-size:.67rem; line-height:1.15;
+    text-align:center; white-space:normal;
+  }
+  .nav .ico { display:block; width:auto; font-size:1.18rem; line-height:1.2; }
+  .nav button[aria-current=page] { background:var(--surface2); color:var(--brand); }
+  .main { padding:12px 13px 26px; }
+  .top { padding:14px; margin-bottom:17px; gap:12px; border-radius:17px; }
+  .top h1 { font-size:1.45rem; }
+  .tools { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .tools select,.tools button { min-width:0; width:100%; padding:9px 7px; min-height:43px; font-size:.82rem; }
+  .tools #accountEmail { display:none; }
+  .tools #logoutButton { grid-column:span 3; }
+  .tools button#theme { min-width:0; }
+  .welcome { padding:22px 19px; border-radius:20px; }
+  .welcome h2 { font-size:1.65rem; }
+  .welcome p { font-size:.92rem; }
+  .sectionhead { margin:22px 0 11px; }
+  .cards { grid-template-columns:1fr; gap:11px; }
+  .feature,.card { padding:16px; border-radius:17px; }
+  .workspace { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .row { gap:7px; }
+  .row .btn { flex:1 1 auto; }
+  .chatlog { height:min(48vh,390px); min-height:230px; }
+  .chatcompose { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  .chatcompose input { grid-column:1 / -1; min-height:48px; }
+  .chatcompose button { min-width:0; }
+  .caption { min-height:190px; padding:16px; font-size:1.55rem; }
+  .photo { max-height:260px; }
+  .profile-card { gap:11px; }
+  .profile-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .profile-actions .btn { width:100%; }
+  .settings-grid { grid-template-columns:1fr; }
+  .auth-screen { padding:15px; }
+  .auth-card { padding:24px 19px; border-radius:21px; }
+  .auth-card h1 { font-size:1.75rem; }
+  .footnote { margin-bottom:10px; }
+}
+@media (max-width: 380px) {
+  .main { padding-left:10px; padding-right:10px; }
+  .nav button { font-size:.61rem; }
+  .top h1 { font-size:1.3rem; }
+  .tools { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tools #logoutButton { grid-column:span 2; }
+}
+
 </style>
 </head>
 <body>
