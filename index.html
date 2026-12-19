@@ -526,12 +526,46 @@ applyLanguage();
 .account-dialog .settings-card{margin-top:14px}
 .account-dialog #logoutButton{width:100%;margin-top:14px}
 @media(max-width:620px){.tools #accountButton{grid-column:auto}.account-overlay{padding:8px;align-items:flex-start}.account-dialog{margin:12px 0;max-height:calc(100vh - 24px);padding:14px;border-radius:18px}}
+
+/* Clean professional dashboard polish */
+.settings-card,.tools>#language,.tools>#textSize,.tools>#theme,.tools>label[for="language"]{display:none!important}
+.top{align-items:center;padding:20px 22px;border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 32px #15294b0b}
+.top h1{font-size:clamp(1.8rem,3vw,2.35rem);font-weight:760;letter-spacing:-.05em}
+.tools{gap:10px}
+.account-trigger{width:44px;height:44px;transition:transform .18s ease,border-color .18s ease}
+.account-trigger:hover{transform:translateY(-2px);border-color:var(--brand)!important}
+.welcome{min-height:285px;padding:clamp(28px,4vw,46px);border-radius:28px;background:linear-gradient(118deg,#142b63 0%,#244db8 54%,#3975e8 100%)}
+.welcome h2{max-width:680px;font-size:clamp(1.8rem,3.4vw,2.7rem);letter-spacing:-.045em}
+.welcome p{line-height:1.75;font-size:1rem}
+.sectionhead{margin-top:34px;margin-bottom:16px}
+.sectionhead h2{font-size:1.35rem;font-weight:760}
+.cards{gap:18px}
+.feature{padding:23px;border-radius:21px;box-shadow:0 7px 24px #14284a08}
+.feature:hover{transform:translateY(-3px);box-shadow:0 16px 36px #14284a12}
+.feature .symbol{width:50px;height:50px;border-radius:16px;font-size:1.5rem}
+.feature h3{font-size:1.1rem;letter-spacing:-.015em}
+.feature p{line-height:1.65}
+.feature .btn{min-height:46px}
+.account-dialog{width:min(100%,620px);padding:26px;border-radius:26px}
+.account-dialog-head{margin-bottom:20px}
+.account-dialog-head h2{font-size:1.5rem;font-weight:780;letter-spacing:-.035em}
+.account-dialog .profile-card{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.account-dialog #logoutButton{margin-top:18px;min-height:48px}
+@media(max-width:620px){
+ .top{padding:15px;border-radius:17px}
+ .tools{display:flex;width:auto}
+ .welcome{min-height:0;padding:24px 20px}
+ .cards{gap:12px}
+ .feature{padding:18px}
+ .sectionhead{margin-top:26px}
+ .account-dialog{padding:16px}
+}
+
 </style>
 <div class="account-overlay" id="accountOverlay" role="dialog" aria-modal="true" aria-labelledby="accountDialogTitle">
  <div class="account-dialog">
-  <div class="account-dialog-head"><h2 id="accountDialogTitle">Account & preferences</h2><button class="account-close" id="closeAccount" type="button" aria-label="Close account settings">×</button></div>
+  <div class="account-dialog-head"><h2 id="accountDialogTitle">Your account</h2><button class="account-close" id="closeAccount" type="button" aria-label="Close account settings">×</button></div>
   <div id="accountProfileSlot"></div>
-  <div id="accountPreferencesSlot"></div>
   <div id="accountLogoutSlot"></div>
  </div>
 </div>
@@ -541,11 +575,9 @@ applyLanguage();
  const open=document.getElementById("accountButton");
  const close=document.getElementById("closeAccount");
  const profile=document.querySelector(".profile-card");
- const preferences=document.querySelector(".settings-card");
  const logout=document.getElementById("logoutButton");
- if(!overlay||!open||!profile||!preferences||!logout)return;
+ if(!overlay||!open||!profile||!logout)return;
  document.getElementById("accountProfileSlot").appendChild(profile);
- document.getElementById("accountPreferencesSlot").appendChild(preferences);
  document.getElementById("accountLogoutSlot").appendChild(logout);
  function show(){overlay.classList.add("open");document.body.style.overflow="hidden";close.focus()}
  function hide(){overlay.classList.remove("open");document.body.style.overflow="";open.focus()}
