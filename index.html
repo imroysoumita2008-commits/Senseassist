@@ -348,7 +348,7 @@ function savePreferences(){if(!auth.currentUser)return;const prefs={language:$("
 function loadPreferences(user){let prefs={};try{prefs=JSON.parse(localStorage.getItem("senseassist-preferences-"+user.uid)||"{}")}catch(e){}
  $("language").value=["en-IN","bn-IN","hi-IN"].includes(prefs.language)?prefs.language:"en-IN";
  large=!!prefs.large;theme=["light","dark","contrast"].includes(prefs.theme)?prefs.theme:"light";
- applyTextSize();applyTheme();$("savedLanguage").value=$("language").value;$("savedTextSize").value=large?"large":"normal";$("savedTheme").value=theme;loadVoices();
+ applyTextSize();applyTheme();$("savedLanguage").value=$("language").value;$("savedTextSize").value=large?"large":"normal";$("savedTheme").value=theme;loadVoices();window.applySenseAssistLanguage?.();
  const savedAvatar=localStorage.getItem("senseassist-avatar-"+user.uid);setAvatar(savedAvatar||"",user.displayName||"");
 }
 function setAvatar(data,name){const img=$("profileAvatar");if(data){img.src=data;img.alt="Your profile picture"}else{img.removeAttribute("src");img.alt="Profile initials: "+(name||"S");img.style.background="var(--surface2)";img.style.objectFit="contain";img.dataset.initials=(name||"S").split(/\\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();img.src="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="100%" height="100%" rx="32" fill="#dce7ff"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#2856d7">'+img.dataset.initials+'</text></svg>')}}
