@@ -22,6 +22,31 @@
 .auth-card h1{font-size:2rem;line-height:1.15;letter-spacing:-.04em;margin:0 0 8px}.auth-card>p{color:var(--muted);margin:0 0 22px}
 .auth-card .field{margin:14px 0}.auth-card .btn{width:100%;margin-top:8px}.auth-switch{border:0;background:none;color:var(--brand);font-weight:750;padding:12px 4px}.auth-message{min-height:24px;margin-top:12px;color:var(--muted);font-size:.9rem}.auth-message.error{color:#c43b46}.auth-message.success{color:var(--accent)}
 
+
+/* Refined visual system */
+:root{--radius:24px;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--brand) 7%,transparent),transparent 34%),var(--bg);transition:background .25s ease,color .25s ease}
+aside{box-shadow:8px 0 30px #17233808}
+.brandmark{box-shadow:0 8px 18px color-mix(in srgb,var(--brand) 24%,transparent)}
+.nav button{transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav button:hover{transform:translateX(2px)}
+.top{padding:16px 18px;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:var(--shadow)}
+.tools button#theme{font-weight:750;border-color:color-mix(in srgb,var(--brand) 35%,var(--line));background:var(--surface2);color:var(--ink);min-width:124px}
+.tools button#theme:hover{border-color:var(--brand);transform:translateY(-1px)}
+.welcome{position:relative;overflow:hidden;background:linear-gradient(120deg,#152d70 0%,#2856d7 58%,#4779ef 100%);box-shadow:0 18px 45px #244fbd25}
+.welcome:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-145px;box-shadow:0 0 0 32px #ffffff08,0 0 0 64px #ffffff05;pointer-events:none}
+.feature,.card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.feature:hover,.card:hover{border-color:color-mix(in srgb,var(--brand) 28%,var(--line));box-shadow:0 16px 38px #263b5b12}
+.feature .symbol{color:var(--brand)}
+.btn{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--brand);box-shadow:0 5px 14px #17233812}
+.btn.primary{box-shadow:0 7px 18px color-mix(in srgb,var(--brand) 22%,transparent)}
+.auth-card{box-shadow:0 24px 70px #1b37651a}
+.auth-logo .brandmark{background:linear-gradient(145deg,#2856d7,#13a78a)}
+.profile-avatar{box-shadow:0 4px 14px #17233812}
+::selection{background:color-mix(in srgb,var(--brand) 25%,transparent)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -115,8 +140,8 @@ const labels={home:"Welcome to SenseAssist",vision:"Vision AI",hearing:"Live cap
 function go(page){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll("[data-page]").forEach(b=>{if(b.dataset.page===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});$("pageTitle").textContent=labels[page];if(page!=="vision")closeCamera();if(page==="reader")loadVoices()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
-let large=false,theme="light";function applyTextSize(){document.documentElement.dataset.large=large?"true":"false";$("textSize").textContent=large?"A− Text":"A+ Text"}function applyTheme(){document.documentElement.dataset.theme=theme;$("theme").textContent=theme==="light"?"◐ Theme":theme==="dark"?"☾ Dark":"◐ High contrast"}$("textSize").onclick=()=>{large=!large;applyTextSize();savePreferences()};
-$("theme").onclick=()=>{theme=theme==="light"?"dark":theme==="dark"?"contrast":"light";applyTheme();savePreferences()};
+let large=false,theme="light";function applyTextSize(){document.documentElement.dataset.large=large?"true":"false";$("textSize").textContent=large?"A− Text":"A+ Text"}function applyTheme(){document.documentElement.dataset.theme=theme;const dark=theme==="dark";$("theme").textContent=dark?"☀ Light mode":"☾ Dark mode";$("theme").setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");$("theme").setAttribute("aria-pressed",dark?"true":"false")}$("textSize").onclick=()=>{large=!large;applyTextSize();document.getElementById("savedTextSize").value=large?"large":"normal";document.getElementById("savedTextSize").dispatchEvent(new Event("change"))};
+$("theme").onclick=()=>{theme=theme==="light"?"dark":"light";applyTheme();$("savedTheme").value=theme;$("savedTheme").dispatchEvent(new Event("change"))};
 const currentLang=()=>$("language").value;let voices=[];
 function loadVoices(){if(!("speechSynthesis"in window))return;voices=speechSynthesis.getVoices();const code=currentLang().slice(0,2);const filtered=voices.filter(v=>v.lang.toLowerCase().startsWith(code));$("voiceSelect").innerHTML="";(filtered.length?filtered:voices).forEach(v=>$("voiceSelect").add(new Option(v.name+" ("+v.lang+")",v.name)))}
 if("speechSynthesis"in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
