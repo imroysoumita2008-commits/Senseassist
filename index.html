@@ -383,5 +383,135 @@ onAuthStateChanged(auth, user => {
 });
 </script>
 
+
+<script>
+/* Multilingual interface: English, Bengali and Hindi */
+(function(){
+const translations={
+"Your accessible workspace":["আপনার সহজে ব্যবহারযোগ্য কর্মক্ষেত্র","आपका सुलभ कार्यक्षेत्र"],
+"Accessibility, made simpler":["অ্যাক্সেসিবিলিটি আরও সহজ","सुगम्यता अब और आसान"],
+"Welcome back":["আবার স্বাগতম","वापसी पर स्वागत है"],
+"Sign in to continue to your SenseAssist tools.":["SenseAssist-এর টুল ব্যবহার করতে সাইন ইন করুন।","SenseAssist टूल इस्तेमाल करने के लिए साइन इन करें।"],
+"Full name":["পুরো নাম","पूरा नाम"],
+"Enter your name":["আপনার নাম লিখুন","अपना नाम दर्ज करें"],
+"Email address":["ইমেল ঠিকানা","ईमेल पता"],
+"Password":["পাসওয়ার্ড","पासवर्ड"],
+"At least 6 characters":["কমপক্ষে ৬টি অক্ষর","कम से कम 6 अक्षर"],
+"Sign in":["সাইন ইন","साइन इन"],
+"Create your account":["আপনার অ্যাকাউন্ট তৈরি করুন","अपना खाता बनाएँ"],
+"Create account":["অ্যাকাউন্ট তৈরি করুন","खाता बनाएँ"],
+"New to SenseAssist? Create an account":["SenseAssist-এ নতুন? অ্যাকাউন্ট তৈরি করুন","SenseAssist पर नए हैं? खाता बनाएँ"],
+"Already have an account? Sign in":["আগে থেকেই অ্যাকাউন্ট আছে? সাইন ইন করুন","पहले से खाता है? साइन इन करें"],
+"Forgot password?":["পাসওয়ার্ড ভুলে গেছেন?","पासवर्ड भूल गए?"],
+"Your account is managed securely by Firebase Authentication. Never share your password.":["আপনার অ্যাকাউন্ট Firebase Authentication দ্বারা সুরক্ষিত। কখনও পাসওয়ার্ড শেয়ার করবেন না।","आपका खाता Firebase Authentication से सुरक्षित है। अपना पासवर्ड साझा न करें।"],
+"Skip to main content":["মূল অংশে যান","मुख्य सामग्री पर जाएँ"],
+"WORKSPACE":["কর্মক্ষেত্র","कार्यक्षेत्र"],
+"Overview":["সারসংক্ষেপ","अवलोकन"],
+"Vision AI":["ভিশন AI","विज़न AI"],
+"Live captions":["লাইভ ক্যাপশন","लाइव कैप्शन"],
+"Read aloud":["জোরে পড়ুন","ज़ोर से पढ़ें"],
+"Accessibility AI":["অ্যাক্সেসিবিলিটি AI","सुगम्यता AI"],
+"Designed for everyone.":["সবার জন্য তৈরি।","सभी के लिए बनाया गया।"],
+"Use the accessibility controls to adjust text and contrast to your comfort.":["আপনার সুবিধামতো লেখা ও কনট্রাস্ট বদলাতে অ্যাক্সেসিবিলিটি কন্ট্রোল ব্যবহার করুন।","अपनी सुविधा के अनुसार टेक्स्ट और कंट्रास्ट बदलने के लिए सुगम्यता नियंत्रण इस्तेमाल करें।"],
+"Welcome to SenseAssist":["SenseAssist-এ স্বাগতম","SenseAssist में आपका स्वागत है"],
+"Language":["ভাষা","भाषा"],
+"A+ Text":["A+ লেখা","A+ टेक्स्ट"],
+"Sign out":["সাইন আউট","साइन आउट"],
+"A little more independence, every day":["প্রতিদিন আরও একটু স্বাধীনতা","हर दिन थोड़ी और स्वतंत्रता"],
+"Technology that listens, reads and helps you understand.":["শোনে, পড়ে এবং বুঝতে সাহায্য করে এমন প্রযুক্তি।","सुनने, पढ़ने और समझने में मदद करने वाली तकनीक।"],
+"Explore tools built to make everyday information easier to access — whether you prefer listening, reading captions or understanding a picture.":["দৈনন্দিন তথ্য সহজে পাওয়ার জন্য তৈরি টুল ব্যবহার করুন—শোনা, ক্যাপশন পড়া বা ছবি বোঝা, যেটি আপনার পছন্দ।","रोज़मर्रा की जानकारी आसानी से पाने के लिए बने टूल देखें—सुनना, कैप्शन पढ़ना या तस्वीर समझना, जो आपको पसंद हो।"],
+"Explore Vision AI →":["ভিশন AI দেখুন →","विज़न AI देखें →"],
+"Your profile":["আপনার প্রোফাইল","आपकी प्रोफ़ाइल"],
+"Your signed-in email":["আপনার সাইন-ইন করা ইমেল","आपका साइन-इन ईमेल"],
+"Change picture":["ছবি বদলান","तस्वीर बदलें"],
+"Remove":["সরান","हटाएँ"],
+"Edit name":["নাম সম্পাদনা","नाम बदलें"],
+"Accessibility preferences":["অ্যাক্সেসিবিলিটি পছন্দ","सुगम्यता प्राथमिकताएँ"],
+"Choose your preferred language, text size and display theme. These settings are saved on this browser for this account.":["আপনার পছন্দের ভাষা, লেখার আকার ও থিম বেছে নিন। সেটিংস এই ব্রাউজারে সংরক্ষিত হবে।","अपनी पसंदीदा भाषा, टेक्स्ट आकार और थीम चुनें। ये सेटिंग इस ब्राउज़र में सेव होंगी।"],
+"Text size":["লেখার আকার","टेक्स्ट आकार"],
+"Standard":["সাধারণ","सामान्य"],
+"Large":["বড়","बड़ा"],
+"Display theme":["ডিসপ্লে থিম","डिस्प्ले थीम"],
+"Light":["হালকা","लाइट"],
+"Dark":["গাঢ়","डार्क"],
+"High contrast":["উচ্চ কনট্রাস্ট","हाई कॉन्ट्रास्ट"],
+"Preferences are ready.":["পছন্দের সেটিংস প্রস্তুত।","प्राथमिकताएँ तैयार हैं।"],
+"Your accessibility tools":["আপনার অ্যাক্সেসিবিলিটি টুল","आपके सुगम्यता टूल"],
+"Choose what you need right now.":["এই মুহূর্তে যা দরকার বেছে নিন।","अभी आपको जो चाहिए, चुनें।"],
+"Get a plain-language description of a photo or read visible text aloud.":["ছবির সহজ বর্ণনা পান বা ছবির লেখা পড়ে শুনুন।","तस्वीर का आसान विवरण पाएँ या उसमें लिखा पाठ सुनें।"],
+"Open Vision AI":["ভিশন AI খুলুন","विज़न AI खोलें"],
+"Turn nearby speech into large, easy-to-read captions.":["কাছের কথাবার্তাকে বড় ও সহজে পড়ার ক্যাপশনে বদলান।","आसपास की बातचीत को बड़े, आसानी से पढ़े जाने वाले कैप्शन में बदलें।"],
+"Start captions":["ক্যাপশন শুরু করুন","कैप्शन शुरू करें"],
+"Listen to typed or pasted text using your device's voice.":["আপনার ডিভাইসের কণ্ঠে টাইপ করা বা পেস্ট করা লেখা শুনুন।","अपने डिवाइस की आवाज़ में टाइप या पेस्ट किया हुआ टेक्स्ट सुनें।"],
+"Open reader":["রিডার খুলুন","रीडर खोलें"],
+"Accessibility AI guide":["অ্যাক্সেসিবিলিটি AI সহায়িকা","सुगम्यता AI गाइड"],
+"Ask for help with accessible ways to do everyday tasks.":["দৈনন্দিন কাজ সহজে করার উপায় জানতে সাহায্য চান।","रोज़मर्रा के काम आसान तरीके से करने में मदद माँगें।"],
+"A helpful, focused assistant":["একটি সহায়ক, নির্দিষ্ট সহকারী","एक उपयोगी, केंद्रित सहायक"],
+"Ask for simple explanations, communication support, or ideas for making information more accessible.":["সহজ ব্যাখ্যা, যোগাযোগে সহায়তা বা তথ্য আরও সহজলভ্য করার ধারণা চান।","सरल व्याख्या, बातचीत में मदद या जानकारी को अधिक सुलभ बनाने के सुझाव माँगें।"],
+"Chat with the AI guide":["AI সহায়িকার সঙ্গে কথা বলুন","AI गाइड से बात करें"],
+"Understand a picture with a plain-language description.":["সহজ ভাষায় ছবির বর্ণনা বুঝুন।","आसान भाषा में तस्वीर का विवरण समझें।"],
+"Your picture":["আপনার ছবি","आपकी तस्वीर"],
+"Choose a photo or take one with your camera. The image is prepared locally before analysis.":["একটি ছবি বেছে নিন বা ক্যামেরায় তুলুন। বিশ্লেষণের আগে ছবিটি আপনার ডিভাইসেই প্রস্তুত করা হয়।","तस्वीर चुनें या कैमरे से लें। विश्लेषण से पहले तस्वीर आपके डिवाइस पर तैयार होती है।"],
+"Choose / take photo":["ছবি বাছুন / তুলুন","तस्वीर चुनें / लें"],
+"Use camera":["ক্যামেরা ব্যবহার করুন","कैमरा इस्तेमाल करें"],
+"Capture photo":["ছবি তুলুন","तस्वीर लें"],
+"Close camera":["ক্যামেরা বন্ধ করুন","कैमरा बंद करें"],
+"Describe picture":["ছবি বর্ণনা করুন","तस्वीर का वर्णन करें"],
+"Read text in picture":["ছবির লেখা পড়ুন","तस्वीर में लिखा पढ़ें"],
+"Ask a question about this picture":["এই ছবি সম্পর্কে প্রশ্ন করুন","इस तस्वीर के बारे में सवाल पूछें"],
+"Ask about photo":["ছবি সম্পর্কে জিজ্ঞাসা করুন","तस्वीर के बारे में पूछें"],
+"Read the result aloud":["ফলাফল পড়ে শোনান","नतीजा ज़ोर से पढ़ें"],
+"AI description":["AI বর্ণনা","AI विवरण"],
+"Results appear here. Check important details with a trusted person.":["ফলাফল এখানে দেখা যাবে। গুরুত্বপূর্ণ তথ্য বিশ্বস্ত কারও সঙ্গে যাচাই করুন।","नतीजे यहाँ दिखेंगे। ज़रूरी जानकारी किसी भरोसेमंद व्यक्ति से जाँच लें।"],
+"Your picture description will appear here.":["আপনার ছবির বর্ণনা এখানে দেখা যাবে।","आपकी तस्वीर का विवरण यहाँ दिखेगा।"],
+"Copy text":["লেখা কপি করুন","टेक्स्ट कॉपी करें"],
+"Waiting for a photo.":["ছবির অপেক্ষায়...","तस्वीर का इंतज़ार है।"],
+"Follow conversations with speech-to-text captions.":["কথাকে লেখায় রূপান্তরিত ক্যাপশনের মাধ্যমে কথোপকথন অনুসরণ করুন।","बोली को टेक्स्ट कैप्शन में बदलकर बातचीत समझें।"],
+"Clear":["মুছুন","साफ़ करें"],
+"Copy transcript":["ট্রান্সক্রিপ্ট কপি করুন","ट्रांसक्रिप्ट कॉपी करें"],
+"Read captions":["ক্যাপশন পড়ে শোনান","कैप्शन सुनाएँ"],
+"Microphone is off.":["মাইক্রোফোন বন্ধ।","माइक्रोफ़ोन बंद है।"],
+"Your captions will appear here…":["আপনার ক্যাপশন এখানে দেখা যাবে…","आपके कैप्शन यहाँ दिखेंगे…"],
+"Your browser may ask for microphone permission. Speech recognition availability and language support vary by browser and device.":["ব্রাউজার মাইক্রোফোনের অনুমতি চাইতে পারে। স্পিচ রিকগনিশন ও ভাষার সুবিধা ব্রাউজার এবং ডিভাইসভেদে আলাদা।","ब्राउज़र माइक्रोफ़ोन की अनुमति माँग सकता है। स्पीच रिकग्निशन और भाषा का समर्थन ब्राउज़र व डिवाइस पर निर्भर करता है।"],
+"Read text aloud":["লেখা পড়ে শোনান","टेक्स्ट ज़ोर से पढ़ें"],
+"Listen to text using your device's built-in speech voice.":["ডিভাইসের বিল্ট-ইন কণ্ঠে লেখা শুনুন।","अपने डिवाइस की बिल्ट-इन आवाज़ में टेक्स्ट सुनें।"],
+"Text to read":["যে লেখা পড়তে হবে","पढ़ने के लिए टेक्स्ट"],
+"Type or paste the text you want to hear…":["যে লেখা শুনতে চান তা টাইপ বা পেস্ট করুন…","जो टेक्स्ट सुनना चाहते हैं उसे टाइप या पेस्ट करें…"],
+"Speak":["পড়ুন","बोलें"],
+"Pause":["বিরতি","रोकें"],
+"Stop":["থামান","बंद करें"],
+"Voice":["কণ্ঠ","आवाज़"],
+"Speaking speed":["কথার গতি","बोलने की गति"],
+"Ready.":["প্রস্তুত।","तैयार।"],
+"A focused assistant for accessible communication and everyday tasks.":["সহজ যোগাযোগ ও দৈনন্দিন কাজের জন্য নির্দিষ্ট সহকারী।","सुलभ बातचीत और रोज़मर्रा के कामों के लिए केंद्रित सहायक।"],
+"Your message":["আপনার বার্তা","आपका संदेश"],
+"Ask an accessibility-related question…":["অ্যাক্সেসিবিলিটি সম্পর্কিত প্রশ্ন করুন…","सुगम्यता से जुड़ा सवाल पूछें…"],
+"Send":["পাঠান","भेजें"],
+"Clear conversation":["কথোপকথন মুছুন","बातचीत साफ़ करें"],
+"AI can make mistakes. Do not share passwords, private medical details, or other sensitive information. This assistant is not an emergency or medical service.":["AI ভুল করতে পারে। পাসওয়ার্ড, ব্যক্তিগত চিকিৎসা-সংক্রান্ত তথ্য বা সংবেদনশীল তথ্য শেয়ার করবেন না। এটি জরুরি বা চিকিৎসা পরিষেবা নয়।","AI से गलती हो सकती है। पासवर्ड, निजी चिकित्सा जानकारी या अन्य संवेदनशील जानकारी साझा न करें। यह आपातकालीन या चिकित्सा सेवा नहीं है।"],
+"Built with accessibility in mind. Browser features and AI availability depend on the device, browser and configured AI service.":["অ্যাক্সেসিবিলিটির কথা মাথায় রেখে তৈরি। ব্রাউজার ও AI সুবিধা ডিভাইস, ব্রাউজার এবং AI পরিষেবার উপর নির্ভর করে।","सुगम्यता को ध्यान में रखकर बनाया गया। ब्राउज़र और AI सुविधाएँ डिवाइस, ब्राउज़र और AI सेवा पर निर्भर करती हैं।"]
+};
+function applyLanguage(){
+ const lang=document.getElementById("language")?.value||"en-IN",idx=lang==="bn-IN"?0:lang==="hi-IN"?1:-1;
+ document.documentElement.lang=lang.slice(0,2);
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{if(!node.parentElement||["SCRIPT","STYLE","OPTION"].includes(node.parentElement.tagName))return;
+ if(!node.dataset.originalText)node.dataset.originalText=node.nodeValue;
+ const original=node.dataset.originalText,trim=original.trim();
+ if(translations[trim])node.nodeValue=original.replace(trim,idx<0?trim:translations[trim][idx]);
+ });
+ document.querySelectorAll("[placeholder],[aria-label]").forEach(el=>{
+  ["placeholder","aria-label"].forEach(attr=>{const key="original"+attr;if(!el.hasAttribute("data-"+key))el.setAttribute("data-"+key,el.getAttribute(attr));const original=el.getAttribute("data-"+key);if(translations[original])el.setAttribute(attr,idx<0?original:translations[original][idx]);});
+ });
+ document.getElementById("savedLanguage").value=lang;
+}
+window.applySenseAssistLanguage=applyLanguage;
+document.getElementById("language").addEventListener("change",applyLanguage);
+document.getElementById("savedLanguage").addEventListener("change",()=>{document.getElementById("language").value=document.getElementById("savedLanguage").value;applyLanguage()});
+applyLanguage();
+})();
+</script>
+
 </body>
 </html>
