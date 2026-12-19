@@ -496,7 +496,7 @@ function applyLanguage(){
  document.documentElement.lang=lang.slice(0,2);
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(node=>{if(!node.parentElement||["SCRIPT","STYLE","OPTION"].includes(node.parentElement.tagName))return;
+ nodes.forEach(node=>{if(!node.parentElement||["SCRIPT","STYLE"].includes(node.parentElement.tagName))return;
  if(!node.dataset.originalText)node.dataset.originalText=node.nodeValue;
  const original=node.dataset.originalText,trim=original.trim();
  if(translations[trim])node.nodeValue=original.replace(trim,idx<0?trim:translations[trim][idx]);
