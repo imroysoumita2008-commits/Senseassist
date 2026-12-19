@@ -156,6 +156,70 @@ body{background:var(--bg)}
  .nav .ico{font-size:1.35rem}
 }
 
+
+/* Reference-matched mobile app layout */
+@media(max-width:620px){
+  body{background:#f1faf8!important;padding-bottom:0!important;overflow-x:hidden}
+  .shell{display:block!important}
+  .main{padding:0 15px 145px!important;margin:0!important}
+  .top{display:none!important}
+  .sense-home-hero{
+    min-height:690px!important;height:690px!important;
+    margin:0 -15px!important;padding:14px 12px 30px!important;
+    border-radius:0 0 30px 30px!important;
+    background:#f1faf8!important;justify-content:flex-start!important;
+  }
+  .listening-pill{margin-top:0!important;padding:9px 17px!important;font-size:1rem}
+  .mic-orbit{
+    width:min(52vw,270px)!important;height:min(52vw,270px)!important;
+    margin:42px 0 38px!important;border:2px solid #a9dcd4!important;
+    background:#dff3ef!important;
+    box-shadow:inset 0 0 0 22px #d2eee8,0 0 0 1px #d2eee8!important;
+  }
+  .mic-icon{width:68%!important;height:68%!important;background:#12a493!important;font-size:3.8rem!important}
+  .sense-home-hero h2{font-size:1.55rem!important;margin:0 0 3px!important}
+  .sense-home-hero p{font-size:1.08rem!important}
+  .listen-action{margin-top:28px!important;min-width:190px!important;min-height:52px!important;font-size:1.05rem!important}
+  .home-tools-heading{margin:28px 0 12px!important;padding:0 2px}
+  .home-tools-heading h2{font-size:1.35rem!important}
+  .home-tools-heading p{display:none!important}
+  .home-tool-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  .home-tool{
+    min-height:190px!important;height:190px!important;padding:17px!important;
+    border-radius:25px!important;justify-content:center!important;
+    box-shadow:0 8px 25px #1c4a4010!important;
+  }
+  .tool-icon{width:60px!important;height:60px!important;border-radius:20px!important;margin-bottom:12px!important;font-size:1.8rem!important}
+  .home-tool strong{font-size:1.12rem!important}
+  .home-tool>span:last-child{font-size:.9rem!important}
+  .home-assist-strip{margin:16px 0 12px!important;flex-wrap:wrap}
+  aside{
+    position:fixed!important;left:22px!important;right:22px!important;bottom:20px!important;
+    top:auto!important;z-index:100!important;padding:7px 9px!important;
+    background:rgba(255,255,255,.97)!important;border:0!important;
+    border-radius:34px!important;box-shadow:0 8px 32px #17233820!important;
+    backdrop-filter:blur(18px)!important;
+  }
+  .nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;overflow:visible!important}
+  .nav button{
+    min-width:0!important;min-height:72px!important;padding:7px 2px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;gap:5px!important;border-radius:25px!important;
+    font-size:.82rem!important;line-height:1.1!important;white-space:nowrap!important;
+    color:#667174!important;
+  }
+  .nav .ico{display:block!important;width:auto!important;font-size:1.35rem!important;line-height:1.2!important}
+  .nav button[aria-current=page]{background:#e0f6f2!important;color:#087d70!important}
+  .nav button:hover{transform:none!important}
+  .profile-card,.settings-card{display:none!important}
+}
+@media(max-width:380px){
+  .sense-home-hero{min-height:660px!important;height:660px!important}
+  .mic-orbit{width:210px!important;height:210px!important}
+  .home-tool{min-height:170px!important;height:170px!important;padding:14px!important}
+  aside{left:14px!important;right:14px!important;bottom:14px!important}
+}
+
 </style>
 </head>
 <body>
@@ -186,9 +250,9 @@ body{background:var(--bg)}
  <div class="navlabel">WORKSPACE</div>
  <nav class="nav" aria-label="Main sections">
   <button data-page="home" aria-current="page"><span class="ico">⌂</span>Home</button>
-  <button data-page="vision"><span class="ico">▧</span>Vision</button>
-  <button data-page="hearing"><span class="ico">♫</span>Speech</button>
-  <button data-page="assistant"><span class="ico">✦</span>AI Help</button>
+  <button data-page="hearing"><span class="ico">◷</span>History</button>
+  <button data-page="vision"><span class="ico">▣</span>Saved</button>
+  <button data-page="assistant"><span class="ico">ⓘ</span>Help</button>
  </nav>
  <div class="sidefoot"><strong>Designed for everyone.</strong><br>Tools to help you read, listen and understand information.</div>
 </aside>
