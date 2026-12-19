@@ -33,6 +33,7 @@
   <h1 id="authTitle">Welcome back</h1>
   <p id="authSubtitle">Sign in to continue to your SenseAssist tools.</p>
   <form id="authForm">
+   <label class="field hidden" id="authNameField" for="authName">Full name<input id="authName" type="text" autocomplete="name" placeholder="Enter your name" maxlength="80"></label>
    <label class="field" for="authEmail">Email address<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
    <label class="field" for="authPassword">Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required></label>
    <button class="btn primary" id="authSubmit" type="submit">Sign in</button>
@@ -164,7 +165,7 @@ $("voiceChat").onclick=()=>{if(listening){stopRecognition();return}const target=
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 const firebaseConfig = {
  apiKey: "AIzaSyCAvyJ9mEwORh-Y0D-AE2YnW5ZsSf527rY",
  authDomain: "senseassist-d8374.firebaseapp.com",
@@ -180,6 +181,8 @@ const authScreen = document.getElementById("authScreen");
 const appShell = document.getElementById("appShell");
 const authForm = document.getElementById("authForm");
 const authEmail = document.getElementById("authEmail");
+const authName = document.getElementById("authName");
+const authNameField = document.getElementById("authNameField");
 const authPassword = document.getElementById("authPassword");
 const authSubmit = document.getElementById("authSubmit");
 const authMode = document.getElementById("authMode");
@@ -207,6 +210,9 @@ authMode.addEventListener("click", () => {
  authSubtitle.textContent = createAccount ? "Create an account to access your SenseAssist tools." : "Sign in to continue to your SenseAssist tools.";
  authSubmit.textContent = createAccount ? "Create account" : "Sign in";
  authPassword.autocomplete = createAccount ? "new-password" : "current-password";
+ authNameField.classList.toggle("hidden", !createAccount);
+ authName.required = createAccount;
+ if (!createAccount) authName.value = "";
  authMode.textContent = createAccount ? "Already have an account? Sign in" : "New to SenseAssist? Create an account";
  resetPassword.hidden = createAccount;
  showMessage("");
@@ -216,8 +222,12 @@ authForm.addEventListener("submit", async event => {
  authSubmit.disabled = true;
  showMessage(createAccount ? "Creating your account…" : "Signing you in…");
  try {
-  if (createAccount) await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
-  else await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+  if (createAccount) {
+   const name = authName.value.trim();
+   if (!name) { showMessage("Please enter your name.", "error"); authName.focus(); return; }
+   const credential = await createUserWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
+   await updateProfile(credential.user, { displayName: name });
+  } else await signInWithEmailAndPassword(auth, authEmail.value.trim(), authPassword.value);
  } catch (error) { showMessage(friendlyError(error), "error"); }
  finally { authSubmit.disabled = false; }
 });
@@ -235,7 +245,7 @@ onAuthStateChanged(auth, user => {
   authScreen.hidden = true;
   appShell.hidden = false;
   const email = document.getElementById("accountEmail");
-  if (email) email.textContent = user.email || "Signed in";
+  if (email) email.textContent = user.displayName ? user.displayName + " · " + (user.email || "") : (user.email || "Signed in");
  } else {
   appShell.hidden = true;
   authScreen.hidden = false;
