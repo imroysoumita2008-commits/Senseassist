@@ -200,9 +200,13 @@ function friendlyError(error) {
   "auth/email-already-in-use":"An account already exists for this email. Please sign in.",
   "auth/weak-password":"Choose a password with at least 6 characters.",
   "auth/too-many-requests":"Too many attempts. Please wait a little and try again.",
-  "auth/network-request-failed":"Network problem. Check your connection and try again."
+  "auth/network-request-failed":"Network problem. Check your connection and try again.",
+  "auth/operation-not-allowed":"Email/password sign-up is disabled. Enable Email/Password in Firebase Authentication → Sign-in method.",
+  "auth/unauthorized-domain":"This website domain is not authorised in Firebase. Add senseassist.vercel.app under Authentication → Settings → Authorised domains.",
+  "auth/invalid-api-key":"Firebase API key is invalid. Check the web app configuration.",
+  "auth/internal-error":"Firebase returned an internal error. Please try again."
  };
- return codes[error.code] || "Authentication could not be completed. Please try again.";
+ return codes[error.code] || ("Firebase error: " + (error.code || error.message || "Unknown error") + ".");
 }
 authMode.addEventListener("click", () => {
  createAccount = !createAccount;
